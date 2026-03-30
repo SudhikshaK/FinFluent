@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FinFluent</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Splash -->
+    <div id="splash-screen" class="screen active">
+      <div class="splash-content">
+        <div class="splash-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#1B2A4A" />
+            <path d="M20 38 L28 26 L36 32 L44 20" stroke="#B5C9A1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="44" cy="20" r="3" fill="#E8C8B8" />
+          </svg>
+        </div>
+        <h1 class="splash-title">FinFluent</h1>
+        <p class="splash-subtitle">Your financially literate friend</p>
+        <button class="btn-primary" onclick="app.startOnboarding()">Get Started</button>
+      </div>
+    </div>
+
+    <!-- Onboarding Screen 1: Money Relationship -->
+    <div id="onboarding-1" class="screen">
+      <div class="onboarding-container">
+        <div class="progress-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <h2 class="onboarding-title">Let's get to know you</h2>
+        <p class="onboarding-desc">Tap the option that fits best. No wrong answers.</p>
+
+        <div class="question-block">
+          <label class="question-label">How do you feel about money?</label>
+          <div class="chip-group" data-field="moneyFeeling">
+            <button class="chip" data-value="anxious">Anxious about it</button>
+            <button class="chip" data-value="curious">Curious but lost</button>
+            <button class="chip" data-value="motivated">Motivated to grow</button>
+            <button class="chip" data-value="indifferent">Don't think about it</button>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label class="question-label">What's your investing goal?</label>
+          <div class="chip-group" data-field="investingGoal">
+            <button class="chip" data-value="wealth">Build long-term wealth</button>
+            <button class="chip" data-value="emergency">Build an emergency fund</button>
+            <button class="chip" data-value="learn">Just learn how it works</button>
+            <button class="chip" data-value="retire">Retire early someday</button>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label class="question-label">Where do you stand right now?</label>
+          <div class="chip-group" data-field="currentStanding">
+            <button class="chip" data-value="zero">Haven't started at all</button>
+            <button class="chip" data-value="little">Saved a little, not invested</button>
+            <button class="chip" data-value="started">Started investing recently</button>
+            <button class="chip" data-value="consistent">Been investing for a while</button>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" id="onboarding1-next" disabled onclick="app.goToOnboarding2()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Onboarding Screen 2: Brokerage -->
+    <div id="onboarding-2" class="screen">
+      <div class="onboarding-container">
+        <div class="progress-dots">
+          <span class="dot completed"></span>
+          <span class="dot active"></span>
+          <span class="dot"></span>
+        </div>
+        <h2 class="onboarding-title">Where do you invest?</h2>
+        <p class="onboarding-desc">Pick your brokerage, or we'll help you choose.</p>
+
+        <div class="brokerage-grid" data-field="brokerage">
+          <button class="brokerage-card" data-value="chase">
+            <div class="brokerage-icon">🏦</div>
+            <span>Chase</span>
+          </button>
+          <button class="brokerage-card" data-value="fidelity">
+            <div class="brokerage-icon">📊</div>
+            <span>Fidelity</span>
+          </button>
+          <button class="brokerage-card" data-value="robinhood">
+            <div class="brokerage-icon">🪶</div>
+            <span>Robinhood</span>
+          </button>
+          <button class="brokerage-card" data-value="vanguard">
+            <div class="brokerage-icon">⛵</div>
+            <span>Vanguard</span>
+          </button>
+          <button class="brokerage-card brokerage-help" data-value="unsure">
+            <div class="brokerage-icon">🤔</div>
+            <span>I don't know yet</span>
+          </button>
+        </div>
+
+        <!-- Comparison panel (hidden by default) -->
+        <div id="brokerage-comparison" class="comparison-panel hidden">
+          <h3>Which brokerage is right for you?</h3>
+          <div class="comparison-table">
+            <div class="comparison-row header">
+              <span></span><span>Fidelity</span><span>Robinhood</span><span>Vanguard</span>
+            </div>
+            <div class="comparison-row">
+              <span>Fees</span><span class="highlight">$0</span><span>$0</span><span>$0*</span>
+            </div>
+            <div class="comparison-row">
+              <span>Minimum</span><span class="highlight">$0</span><span>$0</span><span>$0</span>
+            </div>
+            <div class="comparison-row">
+              <span>Roth IRA</span><span class="highlight">Yes</span><span>Yes</span><span>Yes</span>
+            </div>
+            <div class="comparison-row">
+              <span>Best for</span><span class="highlight">Beginners</span><span>Simplicity</span><span>Long-term</span>
+            </div>
+          </div>
+          <div class="recommendation-card">
+            <p><strong>Our pick for you: Fidelity</strong></p>
+            <p>Zero fees, no minimums, and excellent index funds (FZROX). Perfect for getting started.</p>
+          </div>
+          <button class="btn-secondary" onclick="app.selectBrokerage('fidelity')">Go with Fidelity</button>
+        </div>
+
+        <button class="btn-primary btn-full" id="onboarding2-next" disabled onclick="app.goToOnboarding3()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Onboarding Screen 3: Investment Amount -->
+    <div id="onboarding-3" class="screen">
+      <div class="onboarding-container">
+        <div class="progress-dots">
+          <span class="dot completed"></span>
+          <span class="dot completed"></span>
+          <span class="dot active"></span>
+        </div>
+        <h2 class="onboarding-title">How much do you want to invest?</h2>
+        <p class="onboarding-desc">There's no wrong amount. Even $5/month counts.</p>
+
+        <div class="invest-type-tabs">
+          <button class="invest-tab active" data-type="monthly" onclick="app.switchInvestType('monthly')">Monthly</button>
+          <button class="invest-tab" data-type="onetime" onclick="app.switchInvestType('onetime')">One-time</button>
+          <button class="invest-tab" data-type="unsure" onclick="app.switchInvestType('unsure')">Not sure yet</button>
+        </div>
+
+        <div id="monthly-input" class="invest-input-section">
+          <div class="slider-value">$<span id="monthly-amount">50</span>/month</div>
+          <input type="range" id="monthly-slider" class="invest-slider" min="5" max="500" value="50" step="5" oninput="app.updateSlider(this.value)" />
+          <div class="slider-labels">
+            <span>$5</span><span>$250</span><span>$500</span>
+          </div>
+        </div>
+
+        <div id="onetime-input" class="invest-input-section hidden">
+          <div class="onetime-field">
+            <span class="dollar-sign">$</span>
+            <input type="number" id="onetime-amount" placeholder="100" min="1" oninput="app.updateOnetimeProjection()" />
+          </div>
+        </div>
+
+        <div id="unsure-input" class="invest-input-section hidden">
+          <div class="unsure-card">
+            <p>No worries! We'll start you at <strong>$5/month</strong> — the smallest step that still makes a difference.</p>
+          </div>
+        </div>
+
+        <div class="projection-preview">
+          <div class="projection-label">In 10 years at 7% avg. return</div>
+          <div class="projection-value" id="projection-preview-value">$8,654</div>
+          <div class="projection-sublabel">from $6,000 invested</div>
+        </div>
+
+        <!-- Investment Options Picker -->
+        <div class="fund-picker-section">
+          <h3 class="fund-picker-title">Where should your money go?</h3>
+          <p class="fund-picker-desc">Tap an option to learn more. We've highlighted what's best for you.</p>
+          <div id="fund-picker-list"></div>
+        </div>
+
+        <div class="existing-balance-section">
+          <button class="btn-text" onclick="app.toggleExistingBalance()">I already have money invested</button>
+          <div id="existing-balance-panel" class="hidden">
+            <div class="onetime-field">
+              <span class="dollar-sign">$</span>
+              <input type="number" id="existing-balance" placeholder="0" min="0" oninput="app.updateExistingBalance()" />
+            </div>
+            <p class="helper-text">Enter your current invested balance to seed your progress.</p>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-full" onclick="app.completeOnboarding()">Start my journey</button>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="screen">
+      <!-- Tab Content -->
+      <div id="tab-content">
+        <!-- HOME TAB -->
+        <div id="tab-home" class="tab-panel active">
+          <div class="tab-header">
+            <h1 class="app-title">FinFluent</h1>
+            <div class="greeting" id="home-greeting">Hey there 👋</div>
+          </div>
+
+          <div class="tight-month-card">
+            <div class="tight-month-icon">☁️</div>
+            <div class="tight-month-text">
+              <strong>Tight month?</strong>
+              <p>Your money is still growing. Even skipping a month won't undo your progress. You're doing great.</p>
+            </div>
+          </div>
+
+          <div class="projection-bar-card">
+            <div class="projection-bar-header">
+              <span class="projection-bar-title">10-Year Projection</span>
+            </div>
+            <div class="projection-bar-visual">
+              <div class="projection-bar-track">
+                <div class="projection-bar-fill" id="projection-bar-fill"></div>
+              </div>
+              <div class="projection-bar-labels">
+                <div class="projection-bar-start">
+                  <span class="proj-label">Invested</span>
+                  <span class="proj-value" id="proj-invested">$0</span>
+                </div>
+                <div class="projection-bar-end">
+                  <span class="proj-label">Projected</span>
+                  <span class="proj-value sage" id="proj-projected">$0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INVEST NOW ADVISOR -->
+          <div class="invest-advisor-card">
+            <div class="invest-advisor-header">
+              <div class="invest-advisor-icon">💡</div>
+              <div>
+                <h3 class="invest-advisor-title">Ready to invest?</h3>
+                <p class="invest-advisor-subtitle">Enter any amount. Pick what feels right — we'll guide you.</p>
+              </div>
+            </div>
+            <div class="invest-advisor-input-row">
+              <div class="invest-advisor-field">
+                <span class="dollar-sign">$</span>
+                <input type="number" id="invest-advisor-amount" placeholder="50" min="1" />
+              </div>
+              <button class="btn-advisor-go" onclick="app.showAdvisorPicks()">Show options</button>
+            </div>
+            <div id="advisor-picks-container" class="hidden">
+              <div id="advisor-picks-list"></div>
+              <div id="advisor-portfolio-summary"></div>
+            </div>
+          </div>
+
+          <div class="strategy-card" id="strategy-card"></div>
+
+          <div class="missions-section">
+            <h3 class="section-title">Your Missions</h3>
+            <div id="missions-list"></div>
+          </div>
+        </div>
+
+        <!-- LEARN TAB -->
+        <div id="tab-learn" class="tab-panel">
+          <div class="tab-header">
+            <h1 class="app-title">Learn</h1>
+            <p class="tab-subtitle">Bite-sized lessons, under 90 seconds each</p>
+          </div>
+          <div id="lessons-list"></div>
+
+          <!-- Lesson View (hidden by default) -->
+          <div id="lesson-view" class="hidden">
+            <button class="btn-back" onclick="app.closeLessonView()">← Back to lessons</button>
+            <div id="lesson-content"></div>
+            <div id="quiz-section"></div>
+          </div>
+        </div>
+
+        <!-- PROGRESS TAB -->
+        <div id="tab-progress" class="tab-panel">
+          <div class="tab-header">
+            <h1 class="app-title">Progress</h1>
+          </div>
+
+          <div class="progress-summary-card">
+            <div class="progress-summary-row">
+              <div class="progress-stat">
+                <span class="progress-stat-value" id="progress-total-invested">$0</span>
+                <span class="progress-stat-label">Total Invested</span>
+              </div>
+              <div class="progress-stat">
+                <span class="progress-stat-value" id="progress-months">0</span>
+                <span class="progress-stat-label">Months Investing</span>
+              </div>
+              <div class="progress-stat">
+                <span class="progress-stat-value sage" id="progress-projection">$0</span>
+                <span class="progress-stat-label">10-Year Projection</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-cards-row">
+            <div class="stat-card cream">
+              <span class="stat-card-value" id="stat-months">0</span>
+              <span class="stat-card-label">Months Investing</span>
+            </div>
+            <div class="stat-card sage">
+              <span class="stat-card-value" id="stat-missions">0</span>
+              <span class="stat-card-label">Missions Done</span>
+            </div>
+          </div>
+
+          <button class="btn-log-investment" onclick="app.openLogModal()">+ Log an Investment</button>
+
+          <div id="milestones-section"></div>
+
+          <div class="investment-log-section">
+            <h3 class="section-title">Investment Log</h3>
+            <div id="investment-log"></div>
+            <div id="empty-log" class="empty-state">
+              <p>No investments logged yet. Tap the button above to get started!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="home" onclick="app.switchTab('home')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-tab="learn" onclick="app.switchTab('learn')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2V3z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7V3z"/></svg>
+          <span>Learn</span>
+        </button>
+        <button class="nav-item" data-tab="progress" onclick="app.switchTab('progress')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Progress</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Log Investment Modal -->
+    <div id="log-modal" class="modal hidden">
+      <div class="modal-overlay" onclick="app.closeLogModal()"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Log an Investment</h3>
+          <button class="modal-close" onclick="app.closeLogModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="log-tabs">
+            <button class="log-tab active" onclick="app.switchLogType('manual')">Enter Amount</button>
+            <button class="log-tab" onclick="app.switchLogType('screenshot')">Upload Screenshot</button>
+          </div>
+          <div id="log-manual" class="log-section">
+            <div class="onetime-field">
+              <span class="dollar-sign">$</span>
+              <input type="number" id="log-amount" placeholder="25" min="1" />
+            </div>
+            <select id="log-type" class="log-select">
+              <option value="monthly">Monthly contribution</option>
+              <option value="onetime">One-time investment</option>
+              <option value="dividend">Dividend reinvestment</option>
+            </select>
+          </div>
+          <div id="log-screenshot" class="log-section hidden">
+            <div class="screenshot-upload">
+              <div class="upload-area" id="upload-area">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <p>Tap to upload a screenshot</p>
+                <p class="helper-text">We'll read the amount automatically</p>
+                <input type="file" id="screenshot-input" accept="image/*" onchange="app.handleScreenshot(event)" />
+              </div>
+              <div id="screenshot-result" class="hidden">
+                <div class="screenshot-detected">
+                  <span>Detected amount:</span>
+                  <strong id="detected-amount">$0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary btn-full" onclick="app.submitLog()">Log Investment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// FinFluent App
+const app = {
+  state: {
+    onboarding: {
+      moneyFeeling: null,
+      investingGoal: null,
+      currentStanding: null,
+      brokerage: null,
+      investType: 'monthly',
+      monthlyAmount: 50,
+      onetimeAmount: 0,
+      existingBalance: 0,
+      selectedFund: null,
+    },
+    investments: [],
+    missionsCompleted: [],
+    lessonsCompleted: [],
+    quizProgress: {},
+    startDate: null,
+    onboardingDone: false,
+    _expandedMission: null,
+  },
+
+  // === PERSISTENCE ===
+  save() {
+    localStorage.setItem('finfluent', JSON.stringify(this.state));
+  },
+
+  load() {
+    const saved = localStorage.getItem('finfluent');
+    if (saved) {
+      this.state = JSON.parse(saved);
+      if (this.state.onboardingDone) {
+        this.showScreen('main-app');
+        this.renderHome();
+        this.renderLessons();
+        this.renderProgress();
+      }
+    }
+  },
+
+  // === NAVIGATION ===
+  showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  },
+
+  startOnboarding() {
+    this.showScreen('onboarding-1');
+  },
+
+  // === ONBOARDING SCREEN 1 ===
+  initChips() {
+    document.querySelectorAll('.chip-group').forEach(group => {
+      const field = group.dataset.field;
+      group.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          this.state.onboarding[field] = chip.dataset.value;
+          this.checkOnboarding1();
+        });
+      });
+    });
+
+    document.querySelectorAll('.brokerage-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const value = card.dataset.value;
+        document.querySelectorAll('.brokerage-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+
+        const comparison = document.getElementById('brokerage-comparison');
+        if (value === 'unsure') {
+          comparison.classList.remove('hidden');
+          document.getElementById('onboarding2-next').disabled = true;
+        } else {
+          comparison.classList.add('hidden');
+          this.state.onboarding.brokerage = value;
+          document.getElementById('onboarding2-next').disabled = false;
+        }
+      });
+    });
+  },
+
+  checkOnboarding1() {
+    const { moneyFeeling, investingGoal, currentStanding } = this.state.onboarding;
+    document.getElementById('onboarding1-next').disabled = !(moneyFeeling && investingGoal && currentStanding);
+  },
+
+  goToOnboarding2() { this.showScreen('onboarding-2'); },
+
+  selectBrokerage(brokerage) {
+    this.state.onboarding.brokerage = brokerage;
+    document.querySelectorAll('.brokerage-card').forEach(c => c.classList.remove('selected'));
+    const card = document.querySelector(`.brokerage-card[data-value="${brokerage}"]`);
+    if (card) card.classList.add('selected');
+    document.getElementById('brokerage-comparison').classList.add('hidden');
+    document.getElementById('onboarding2-next').disabled = false;
+  },
+
+  goToOnboarding3() {
+    this.showScreen('onboarding-3');
+    this.updateSlider(50);
+    this.renderFundPicker();
+  },
+
+  // === ONBOARDING SCREEN 3 ===
+  switchInvestType(type) {
+    this.state.onboarding.investType = type;
+    document.querySelectorAll('.invest-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector(`.invest-tab[data-type="${type}"]`).classList.add('active');
+
+    document.getElementById('monthly-input').classList.toggle('hidden', type !== 'monthly');
+    document.getElementById('onetime-input').classList.toggle('hidden', type !== 'onetime');
+    document.getElementById('unsure-input').classList.toggle('hidden', type !== 'unsure');
+
+    if (type === 'monthly') this.updateSlider(document.getElementById('monthly-slider').value);
+    else if (type === 'onetime') this.updateOnetimeProjection();
+    else this.updateProjectionDisplay(5 * 12 * 10, this.calcProjection(5, 10));
+  },
+
+  updateSlider(val) {
+    this.state.onboarding.monthlyAmount = parseInt(val);
+    document.getElementById('monthly-amount').textContent = parseInt(val);
+    const totalInvested = val * 12 * 10;
+    const projected = this.calcProjection(parseInt(val), 10);
+    this.updateProjectionDisplay(totalInvested, projected);
+  },
+
+  updateOnetimeProjection() {
+    const val = parseInt(document.getElementById('onetime-amount').value) || 0;
+    this.state.onboarding.onetimeAmount = val;
+    const projected = Math.round(val * Math.pow(1.07, 10));
+    this.updateProjectionDisplay(val, projected);
+  },
+
+  updateProjectionDisplay(invested, projected) {
+    document.getElementById('projection-preview-value').textContent = '$' + projected.toLocaleString();
+    document.querySelector('.projection-sublabel').textContent = `from $${invested.toLocaleString()} invested`;
+  },
+
+  calcProjection(monthly, years) {
+    const r = 0.07 / 12;
+    const n = years * 12;
+    if (r === 0) return monthly * n;
+    return Math.round(monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+  },
+
+  toggleExistingBalance() {
+    const panel = document.getElementById('existing-balance-panel');
+    panel.classList.toggle('hidden');
+  },
+
+  updateExistingBalance() {
+    this.state.onboarding.existingBalance = parseInt(document.getElementById('existing-balance').value) || 0;
+  },
+
+  // === FUND PICKER (Onboarding Screen 3) ===
+  getFundCatalog() {
+    const brokerage = this.state.onboarding.brokerage || 'fidelity';
+    const level = this.getExperienceLevel();
+
+    const catalogs = {
+      fidelity: [
+        {
+          id: 'fzrox',
+          ticker: 'FZROX',
+          name: 'Fidelity ZERO Total Market Index',
+          type: 'Index Fund',
+          fee: '0.00%',
+          risk: 'Medium',
+          recommended: true,
+          bestFor: 'beginners',
+          tags: ['Zero Fees', 'US Total Market', '2,500+ companies'],
+          summary: 'Owns every publicly traded US company in one fund. Literally zero fees — Fidelity charges $0.',
+          why: 'This is the single best starting point for most investors. You get instant diversification across 2,500+ companies, zero fees eating into your returns, and no minimum investment. Warren Buffett himself recommends total market index funds for most people.',
+          contains: 'Apple, Microsoft, Amazon, Google, NVIDIA, JPMorgan, Johnson & Johnson, and 2,500+ more',
+          minInvestment: '$0',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'fzilx',
+          ticker: 'FZILX',
+          name: 'Fidelity ZERO International Index',
+          type: 'Index Fund',
+          fee: '0.00%',
+          risk: 'Medium',
+          recommended: level !== 'beginner',
+          bestFor: 'diversification',
+          tags: ['Zero Fees', 'International', 'Global'],
+          summary: 'Covers international companies outside the US — Europe, Asia, and emerging markets.',
+          why: 'The US is only about 60% of the global stock market. Adding international exposure means you\'re not putting all your eggs in one country. Also zero fees.',
+          contains: 'Nestlé, Samsung, Toyota, ASML, Novo Nordisk, and 2,000+ international companies',
+          minInvestment: '$0',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'fxaix',
+          ticker: 'FXAIX',
+          name: 'Fidelity 500 Index (S&P 500)',
+          type: 'Index Fund',
+          fee: '0.015%',
+          risk: 'Medium',
+          recommended: false,
+          bestFor: 'large-cap focus',
+          tags: ['Near-Zero Fees', 'S&P 500', 'Large Cap'],
+          summary: 'Tracks the 500 largest US companies — the classic S&P 500 index.',
+          why: 'The S&P 500 is the most famous stock market index. It only holds the 500 biggest companies, so it\'s less diversified than FZROX but historically has very similar returns. Good if you want to focus on big, established companies.',
+          contains: 'Apple, Microsoft, Amazon, Google, Berkshire Hathaway, and 495 more',
+          minInvestment: '$0',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'ftec',
+          ticker: 'FTEC',
+          name: 'Fidelity MSCI Information Tech ETF',
+          type: 'Sector ETF',
+          fee: '0.08%',
+          risk: 'Higher',
+          recommended: false,
+          bestFor: 'tech growth',
+          tags: ['Tech Focus', 'Growth', 'Higher Risk'],
+          summary: 'Concentrates on technology companies — higher growth potential but more volatile.',
+          why: 'If you believe tech will continue to outperform, this gives you concentrated exposure. But it\'s riskier because you\'re betting on one sector. Best as a smaller portion (10-20%) alongside a total market fund.',
+          contains: 'Apple, Microsoft, NVIDIA, Broadcom, Salesforce, Adobe, and 300+ tech stocks',
+          minInvestment: '$0 (ETF — buy by the share or fractional)',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'fbalx',
+          ticker: 'FBALX',
+          name: 'Fidelity Balanced Fund',
+          type: 'Balanced Fund',
+          fee: '0.49%',
+          risk: 'Lower',
+          recommended: false,
+          bestFor: 'conservative',
+          tags: ['Stocks + Bonds', 'Lower Risk', 'Balanced'],
+          summary: 'A mix of ~60% stocks and ~40% bonds — smoother ride but lower growth potential.',
+          why: 'If market drops make you anxious, this fund automatically balances between stocks and bonds. You\'ll likely earn less over time, but with fewer scary dips. Good for people who might panic-sell if their account drops 20%.',
+          contains: 'A managed mix of US stocks, bonds, and short-term investments',
+          minInvestment: '$0',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+      ],
+      chase: [
+        {
+          id: 'target-date',
+          ticker: 'JPMorgan SmartRetirement 2065',
+          name: 'JPMorgan SmartRetirement Fund',
+          type: 'Target-Date Fund',
+          fee: '0.35%',
+          risk: 'Medium (auto-adjusts)',
+          recommended: true,
+          bestFor: 'beginners',
+          tags: ['Set & Forget', 'Auto-Adjusts', 'All-in-One'],
+          summary: 'Automatically adjusts your mix of stocks and bonds as you age. True set-and-forget.',
+          why: 'This is the easiest option — pick the year you\'ll turn 65 and the fund does everything. It starts aggressive (more stocks for growth) and gradually shifts to conservative (more bonds for safety) as you approach retirement. One fund, zero decisions.',
+          contains: 'A diversified mix of US stocks, international stocks, bonds, and real estate — automatically rebalanced',
+          minInvestment: '$0',
+          accountTypes: 'Self-Directed, IRA',
+        },
+        {
+          id: 'voo',
+          ticker: 'VOO',
+          name: 'Vanguard S&P 500 ETF',
+          type: 'ETF',
+          fee: '0.03%',
+          risk: 'Medium',
+          recommended: level !== 'beginner',
+          bestFor: 'low-cost indexing',
+          tags: ['Ultra-Low Fee', 'S&P 500', 'Popular'],
+          summary: 'The 500 largest US companies at rock-bottom cost. Available on Chase\'s platform.',
+          why: 'VOO is one of the most popular ETFs ever created. At 0.03% fees, $10,000 invested costs you just $3/year. It\'s simple, proven, and what most financial advisors recommend. More hands-on than a target-date fund but cheaper.',
+          contains: 'Apple, Microsoft, Amazon, Google, Meta, Berkshire Hathaway, and 494 more',
+          minInvestment: '$0 (fractional shares available)',
+          accountTypes: 'Self-Directed, IRA',
+        },
+        {
+          id: 'qqq',
+          ticker: 'QQQ',
+          name: 'Invesco Nasdaq-100 ETF',
+          type: 'Growth ETF',
+          fee: '0.20%',
+          risk: 'Higher',
+          recommended: false,
+          bestFor: 'tech growth',
+          tags: ['Tech-Heavy', 'Growth', 'Nasdaq'],
+          summary: 'The top 100 Nasdaq companies — heavy on tech giants with higher growth potential.',
+          why: 'QQQ has outperformed the S&P 500 over the last decade thanks to tech dominance. But it\'s more volatile and concentrated. Best as a growth boost alongside a broader fund like VOO, not your only holding.',
+          contains: 'Apple, Microsoft, NVIDIA, Amazon, Meta, Broadcom, Tesla, and 93 more',
+          minInvestment: '$0 (fractional shares available)',
+          accountTypes: 'Self-Directed, IRA',
+        },
+        {
+          id: 'schd',
+          ticker: 'SCHD',
+          name: 'Schwab US Dividend Equity ETF',
+          type: 'Dividend ETF',
+          fee: '0.06%',
+          risk: 'Medium-Low',
+          recommended: false,
+          bestFor: 'income + stability',
+          tags: ['Dividends', 'Stable Companies', 'Income'],
+          summary: 'Companies that consistently pay and grow dividends — tends to be less volatile.',
+          why: 'SCHD focuses on established companies that pay reliable dividends. You get quarterly cash payments that can be reinvested. It tends to drop less during market crashes, making it a good "sleep at night" fund. The tradeoff is slightly lower growth.',
+          contains: 'Coca-Cola, Pfizer, Cisco, Verizon, Home Depot, and 100+ dividend payers',
+          minInvestment: '$0 (fractional shares available)',
+          accountTypes: 'Self-Directed, IRA',
+        },
+      ],
+      robinhood: [
+        {
+          id: 'vti',
+          ticker: 'VTI',
+          name: 'Vanguard Total Stock Market ETF',
+          type: 'ETF',
+          fee: '0.03%',
+          risk: 'Medium',
+          recommended: true,
+          bestFor: 'beginners',
+          tags: ['Ultra-Low Fee', 'Total Market', '4,000+ companies'],
+          summary: 'Owns every publicly traded US company — the broadest, cheapest way to invest.',
+          why: 'VTI is the ETF version of the most popular index fund in history. For just $0.03 per $100 invested per year, you own a piece of 4,000+ companies. It\'s the single best "buy and forget" investment for most people. Robinhood supports fractional shares so you can invest any dollar amount.',
+          contains: 'Apple, Microsoft, Amazon, Google, NVIDIA, plus 4,000+ companies of all sizes',
+          minInvestment: '$1 (fractional shares on Robinhood)',
+          accountTypes: 'Individual, IRA',
+        },
+        {
+          id: 'vxus',
+          ticker: 'VXUS',
+          name: 'Vanguard Total International Stock ETF',
+          type: 'ETF',
+          fee: '0.07%',
+          risk: 'Medium',
+          recommended: level !== 'beginner',
+          bestFor: 'global diversification',
+          tags: ['International', 'Diversification', 'Global'],
+          summary: 'Every major company outside the US — Europe, Asia, emerging markets.',
+          why: 'Pairing VXUS with VTI gives you the entire world\'s stock market. When US stocks struggle, international stocks sometimes do better (and vice versa). It\'s the diversification play — don\'t put everything in one country.',
+          contains: 'Taiwan Semiconductor, Nestlé, Samsung, Toyota, Novo Nordisk, and 8,000+ international stocks',
+          minInvestment: '$1 (fractional shares on Robinhood)',
+          accountTypes: 'Individual, IRA',
+        },
+        {
+          id: 'voo-rh',
+          ticker: 'VOO',
+          name: 'Vanguard S&P 500 ETF',
+          type: 'ETF',
+          fee: '0.03%',
+          risk: 'Medium',
+          recommended: false,
+          bestFor: 'large-cap focus',
+          tags: ['S&P 500', 'Blue Chip', 'Classic'],
+          summary: 'Just the 500 biggest US companies — the classic index fund choice.',
+          why: 'If you\'d rather focus on America\'s biggest, most established companies rather than the whole market, VOO is the way to go. Slightly less diversified than VTI but holds the companies most people know and trust.',
+          contains: 'Apple, Microsoft, Amazon, Google, Meta, and 495 other large-cap companies',
+          minInvestment: '$1 (fractional shares on Robinhood)',
+          accountTypes: 'Individual, IRA',
+        },
+        {
+          id: 'qqq-rh',
+          ticker: 'QQQ',
+          name: 'Invesco Nasdaq-100 ETF',
+          type: 'Growth ETF',
+          fee: '0.20%',
+          risk: 'Higher',
+          recommended: false,
+          bestFor: 'tech growth',
+          tags: ['Tech-Heavy', 'High Growth', 'Volatile'],
+          summary: 'Top 100 Nasdaq companies — big tech bets with bigger swings.',
+          why: 'QQQ is for people who want to lean into tech. It\'s outperformed broader indexes recently but dropped harder in 2022. Use this as a growth "boost" (10-25% of portfolio), not your entire investment.',
+          contains: 'Apple, Microsoft, NVIDIA, Amazon, Meta, Tesla, Broadcom, and 93 more',
+          minInvestment: '$1 (fractional shares on Robinhood)',
+          accountTypes: 'Individual, IRA',
+        },
+        {
+          id: 'schd-rh',
+          ticker: 'SCHD',
+          name: 'Schwab US Dividend Equity ETF',
+          type: 'Dividend ETF',
+          fee: '0.06%',
+          risk: 'Medium-Low',
+          recommended: false,
+          bestFor: 'stability + dividends',
+          tags: ['Dividends', 'Less Volatile', 'Income'],
+          summary: 'Reliable dividend-paying companies — steadier returns with quarterly payouts.',
+          why: 'SCHD is the "boring but reliable" choice. These companies consistently pay and grow their dividends. You won\'t see crazy growth, but you\'ll sleep better during market dips and get cash payouts every quarter.',
+          contains: 'Coca-Cola, Pfizer, Home Depot, Cisco, Verizon, and 100+ dividend growers',
+          minInvestment: '$1 (fractional shares on Robinhood)',
+          accountTypes: 'Individual, IRA',
+        },
+      ],
+      vanguard: [
+        {
+          id: 'vtsax',
+          ticker: 'VTSAX',
+          name: 'Vanguard Total Stock Market Index',
+          type: 'Mutual Fund',
+          fee: '0.04%',
+          risk: 'Medium',
+          recommended: true,
+          bestFor: 'beginners',
+          tags: ['Gold Standard', 'Total Market', '4,000+ companies'],
+          summary: 'The original total market index fund — owns every US public company.',
+          why: 'VTSAX is the fund that started the index revolution. Created by Vanguard founder Jack Bogle, it proved that simple, low-cost investing beats expensive stock pickers. At 0.04% fees, it\'s nearly free. The $3,000 minimum can be bypassed by buying VTI (the ETF version) instead.',
+          contains: 'Apple, Microsoft, Amazon, Google, NVIDIA, and 4,000+ US companies of all sizes',
+          minInvestment: '$3,000 (or buy VTI for $0 minimum)',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'vtiax',
+          ticker: 'VTIAX',
+          name: 'Vanguard Total International Stock Index',
+          type: 'Mutual Fund',
+          fee: '0.11%',
+          risk: 'Medium',
+          recommended: level !== 'beginner',
+          bestFor: 'global diversification',
+          tags: ['International', 'Global', 'Diversification'],
+          summary: 'Every major international company — the global counterpart to VTSAX.',
+          why: 'Owning both VTSAX and VTIAX gives you the entire world\'s stock market. Financial experts typically recommend 20-40% international exposure. When the US market dips, international markets may hold up better.',
+          contains: 'Taiwan Semiconductor, Nestlé, Samsung, ASML, Toyota, and 8,000+ companies worldwide',
+          minInvestment: '$3,000 (or buy VXUS for $0 minimum)',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'vfiax',
+          ticker: 'VFIAX',
+          name: 'Vanguard 500 Index Fund Admiral',
+          type: 'Mutual Fund',
+          fee: '0.04%',
+          risk: 'Medium',
+          recommended: false,
+          bestFor: 'S&P 500 tracking',
+          tags: ['S&P 500', 'Large Cap', 'Classic'],
+          summary: 'Tracks the S&P 500 — the 500 largest US companies.',
+          why: 'The original S&P 500 index fund, also created by Vanguard. If you prefer owning just the 500 biggest companies instead of the whole market, this is your pick. Performance is nearly identical to VTSAX over long periods.',
+          contains: 'Apple, Microsoft, Amazon, Google, Meta, and 495 more blue-chip companies',
+          minInvestment: '$3,000 (or buy VOO for $0 minimum)',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'vbtlx',
+          ticker: 'VBTLX',
+          name: 'Vanguard Total Bond Market Index',
+          type: 'Bond Fund',
+          fee: '0.05%',
+          risk: 'Lower',
+          recommended: false,
+          bestFor: 'stability',
+          tags: ['Bonds', 'Lower Risk', 'Stability'],
+          summary: 'US government and corporate bonds — much lower risk, much lower returns.',
+          why: 'Bonds are the "seatbelt" of investing. They barely grow but they rarely crash. Most young investors don\'t need bonds yet — time is on your side and stocks historically outperform. But if you\'re risk-averse, adding 10-20% bonds smooths out the bumps.',
+          contains: 'US Treasury bonds, corporate bonds, mortgage-backed securities',
+          minInvestment: '$3,000 (or buy BND for $0 minimum)',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+        {
+          id: 'vgt',
+          ticker: 'VGT',
+          name: 'Vanguard Information Technology ETF',
+          type: 'Sector ETF',
+          fee: '0.10%',
+          risk: 'Higher',
+          recommended: false,
+          bestFor: 'tech growth',
+          tags: ['Tech Focus', 'Growth', 'Higher Risk'],
+          summary: 'Concentrated tech exposure — Apple, Microsoft, NVIDIA and more.',
+          why: 'For investors who want more tech in their portfolio without picking individual stocks. Higher potential growth but also more volatile. Use this as a "tilt" (10-25% of portfolio), not your whole investment.',
+          contains: 'Apple, Microsoft, NVIDIA, Broadcom, Salesforce, Adobe, and 300+ tech companies',
+          minInvestment: '$0 (ETF — buy by the share)',
+          accountTypes: 'Roth IRA, Traditional IRA, Taxable',
+        },
+      ],
+    };
+
+    return catalogs[brokerage] || catalogs.fidelity;
+  },
+
+  renderFundPicker() {
+    const funds = this.getFundCatalog();
+    const list = document.getElementById('fund-picker-list');
+    if (!list) return;
+
+    list.innerHTML = '';
+
+    funds.forEach(fund => {
+      const isSelected = this.state.onboarding.selectedFund === fund.id;
+      const div = document.createElement('div');
+      div.className = `fund-option ${fund.recommended ? 'recommended' : ''} ${isSelected ? 'expanded' : ''}`;
+
+      div.innerHTML = `
+        <div class="fund-option-header" data-fund-id="${fund.id}">
+          <div class="fund-option-left">
+            <div class="fund-option-ticker-row">
+              <span class="fund-option-ticker">${fund.ticker}</span>
+              ${fund.recommended ? '<span class="fund-rec-badge">★ Recommended for you</span>' : ''}
+            </div>
+            <span class="fund-option-name">${fund.name}</span>
+            <div class="fund-option-tags">
+              ${fund.tags.map(t => `<span class="fund-tag">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="fund-option-right">
+            <span class="fund-option-fee">${fund.fee}</span>
+            <span class="fund-option-fee-label">annual fee</span>
+          </div>
+        </div>
+        ${isSelected ? `
+          <div class="fund-option-details">
+            <p class="fund-detail-summary">${fund.summary}</p>
+            <div class="fund-detail-section">
+              <h4>Why this fund?</h4>
+              <p>${fund.why}</p>
+            </div>
+            <div class="fund-detail-section">
+              <h4>What's inside</h4>
+              <p>${fund.contains}</p>
+            </div>
+            <div class="fund-detail-meta">
+              <div class="fund-meta-item">
+                <span class="fund-meta-label">Risk Level</span>
+                <span class="fund-meta-value">${fund.risk}</span>
+              </div>
+              <div class="fund-meta-item">
+                <span class="fund-meta-label">Minimum</span>
+                <span class="fund-meta-value">${fund.minInvestment}</span>
+              </div>
+              <div class="fund-meta-item">
+                <span class="fund-meta-label">Type</span>
+                <span class="fund-meta-value">${fund.type}</span>
+              </div>
+              <div class="fund-meta-item">
+                <span class="fund-meta-label">Available in</span>
+                <span class="fund-meta-value">${fund.accountTypes}</span>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="fund-option-preview">
+            <p>${fund.summary}</p>
+          </div>
+        `}
+      `;
+
+      const header = div.querySelector('.fund-option-header');
+      header.addEventListener('click', () => {
+        this.state.onboarding.selectedFund = isSelected ? null : fund.id;
+        this.renderFundPicker();
+      });
+
+      list.appendChild(div);
+    });
+  },
+
+  completeOnboarding() {
+    this.state.onboardingDone = true;
+    this.state.startDate = new Date().toISOString();
+
+    if (this.state.onboarding.existingBalance > 0) {
+      this.state.investments.push({
+        amount: this.state.onboarding.existingBalance,
+        type: 'existing',
+        date: new Date().toISOString(),
+      });
+    }
+
+    this.save();
+    this.showScreen('main-app');
+    this.renderHome();
+    this.renderLessons();
+    this.renderProgress();
+  },
+
+  // === TAB SWITCHING ===
+  switchTab(tab) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active');
+
+    if (tab === 'home') this.renderHome();
+    if (tab === 'learn') this.renderLessons();
+    if (tab === 'progress') this.renderProgress();
+  },
+
+  // === HOME TAB ===
+  renderHome() {
+    const ob = this.state.onboarding;
+    const totalInvested = this.getTotalInvested();
+    const monthly = ob.investType === 'monthly' ? ob.monthlyAmount : (ob.investType === 'unsure' ? 5 : 0);
+    const projected = this.getProjectedValue();
+
+    // Projection bar
+    const fillPct = projected > 0 ? Math.min((totalInvested / projected) * 100, 100) : 4;
+    document.getElementById('projection-bar-fill').style.width = Math.max(fillPct, 4) + '%';
+    document.getElementById('proj-invested').textContent = '$' + totalInvested.toLocaleString();
+    document.getElementById('proj-projected').textContent = '$' + projected.toLocaleString();
+
+    // Strategy card
+    this.renderStrategy();
+
+    // Missions
+    this.renderMissions();
+  },
+
+  // === INVEST NOW ADVISOR (Tiered, All Options, User Chooses) ===
+  _advisorState: { selectedPicks: {}, expandedPick: null, amount: 0 },
+
+  showAdvisorPicks() {
+    const amount = parseInt(document.getElementById('invest-advisor-amount')?.value) || 0;
+    if (amount <= 0) return;
+    this._advisorState.amount = amount;
+
+    // Auto-select recommended picks if user hasn't chosen yet
+    const catalog = this.getFullInvestmentCatalog(this.state.onboarding.brokerage || 'fidelity');
+    const hasSelections = Object.keys(this._advisorState.selectedPicks).length > 0;
+    if (!hasSelections) {
+      this._advisorState.selectedPicks = {};
+      const level = this.getExperienceLevel();
+      // Pre-select smart defaults but user can change
+      const safe = catalog.filter(p => p.tier === 'safe');
+      const growth = catalog.filter(p => p.tier === 'growth');
+      if (safe[0]) this._advisorState.selectedPicks[safe[0].id] = true;
+      if (amount >= 100 && safe[1]) this._advisorState.selectedPicks[safe[1].id] = true;
+      if (amount >= 200 && growth[0]) this._advisorState.selectedPicks[growth[0].id] = true;
+      if (amount >= 500 && level !== 'beginner' && growth[1]) this._advisorState.selectedPicks[growth[1].id] = true;
+    }
+    this.renderAdvisorPicks();
+  },
+
+  toggleAdvisorPick(id) {
+    if (this._advisorState.selectedPicks[id]) {
+      delete this._advisorState.selectedPicks[id];
+    } else {
+      this._advisorState.selectedPicks[id] = true;
+    }
+    this.renderAdvisorPicks();
+  },
+
+  expandAdvisorPick(id) {
+    this._advisorState.expandedPick = this._advisorState.expandedPick === id ? null : id;
+    this.renderAdvisorPicks();
+  },
+
+  renderAdvisorPicks() {
+    const amount = this._advisorState.amount;
+    const container = document.getElementById('advisor-picks-container');
+    const list = document.getElementById('advisor-picks-list');
+    if (!container || !list || amount <= 0) return;
+
+    container.classList.remove('hidden');
+    const catalog = this.getFullInvestmentCatalog(this.state.onboarding.brokerage || 'fidelity');
+    const selected = this._advisorState.selectedPicks;
+    const expanded = this._advisorState.expandedPick;
+    const level = this.getExperienceLevel();
+
+    // Group by tier
+    const tiers = [
+      { key: 'safe', label: '🟢 Safe & Steady', desc: 'Index funds — diversified, low fees, proven over decades. Best for building your core.', items: catalog.filter(p => p.tier === 'safe') },
+      { key: 'growth', label: '🟡 Growth', desc: 'Sector & growth ETFs — higher potential, more ups and downs. Great to add alongside your core.', items: catalog.filter(p => p.tier === 'growth') },
+      { key: 'bold', label: '🔴 Bold Picks', desc: 'Individual stocks & thematic ETFs — highest risk, highest potential reward. Exciting but volatile.', items: catalog.filter(p => p.tier === 'bold') },
+    ];
+
+    let html = '';
+
+    // Selected count and amount allocation
+    const selectedIds = Object.keys(selected);
+    const selectedItems = catalog.filter(p => selected[p.id]);
+    const totalSelected = selectedItems.length;
+
+    if (totalSelected > 0) {
+      // Calculate smart allocation based on tier weights
+      const allocations = this.calculateSmartAllocation(selectedItems, amount);
+
+      html += `<div class="advisor-your-portfolio">
+        <h4>Your portfolio for $${amount.toLocaleString()}</h4>
+        <p>${totalSelected} investment${totalSelected !== 1 ? 's' : ''} selected</p>
+        <div class="allocation-bars">
+          ${selectedItems.map((item, i) => {
+            const alloc = allocations[item.id];
+            return `<div class="alloc-bar-row">
+              <div class="alloc-bar-fill" style="width:${alloc.pct}%;background:${item.tier === 'safe' ? 'var(--sage)' : item.tier === 'growth' ? '#E8B84B' : '#E87B6B'}"></div>
+              <span class="alloc-bar-label">${item.ticker} — $${alloc.dollars} (${alloc.pct}%)</span>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="alloc-projection">
+          <span>In 10 years at ~7% return →</span>
+          <strong>~$${Math.round(amount * Math.pow(1.07, 10)).toLocaleString()}</strong>
+        </div>
+      </div>`;
+    }
+
+    tiers.forEach(tier => {
+      if (tier.items.length === 0) return;
+      html += `<div class="advisor-tier">
+        <div class="tier-header">
+          <h4>${tier.label}</h4>
+          <p>${tier.desc}</p>
+        </div>`;
+
+      tier.items.forEach(item => {
+        const isSelected = !!selected[item.id];
+        const isExpanded = expanded === item.id;
+        const riskWarning = item.tier === 'bold' && level === 'beginner';
+
+        html += `<div class="advisor-pick ${isSelected ? 'pick-selected' : ''} ${isExpanded ? 'pick-expanded' : ''} tier-${item.tier}" data-id="${item.id}">
+          <div class="advisor-pick-header">
+            <button class="pick-checkbox ${isSelected ? 'checked' : ''}" onclick="app.toggleAdvisorPick('${item.id}')">
+              ${isSelected ? '✓' : '+'}
+            </button>
+            <div class="pick-main" onclick="app.expandAdvisorPick('${item.id}')">
+              <div class="pick-title-row">
+                <span class="pick-ticker">${item.ticker}</span>
+                <span class="pick-type-tag">${item.type}</span>
+                ${item.recommended ? '<span class="pick-rec-tag">Suggested</span>' : ''}
+              </div>
+              <span class="pick-name">${item.name}</span>
+              <p class="pick-oneliner">${item.oneLiner}</p>
+            </div>
+            <div class="pick-fee">${item.fee}<br><small>fee</small></div>
+          </div>
+          ${isExpanded ? `
+            <div class="advisor-pick-details">
+              ${riskWarning ? `<div class="pick-risk-warning">⚠️ This is a higher-risk pick. It can drop 30-50% in a bad year. Only invest money you won't need for 5+ years, and keep it to a small portion of your total.</div>` : ''}
+              <div class="pick-why">
+                <h5>Why ${item.ticker}?</h5>
+                <p>${item.why}</p>
+              </div>
+              ${item.whatsInside ? `
+                <div class="pick-inside">
+                  <h5>What's inside</h5>
+                  <p>${item.whatsInside}</p>
+                </div>
+              ` : ''}
+              <div class="pick-meta-row">
+                <span class="pick-meta-item">Risk: <strong>${item.risk}</strong></span>
+                <span class="pick-meta-item">Min: <strong>${item.min || '$0'}</strong></span>
+                ${item.tier === 'bold' ? `<span class="pick-meta-item">Max suggested: <strong>5-15% of portfolio</strong></span>` : ''}
+              </div>
+              ${item.tier === 'growth' ? `<div class="pick-tip">💡 Growth picks work best as 15-25% of your portfolio alongside safer core holdings.</div>` : ''}
+              ${item.tier === 'bold' ? `<div class="pick-tip">💡 Bold picks are exciting but volatile. Never put more than 5% into a single stock. Keep your core in index funds.</div>` : ''}
+              ${item.tier === 'safe' && item.recommended ? `<div class="pick-tip">💡 This is your foundation. Most of your money should go here — it's the proven path to long-term wealth.</div>` : ''}
+              <button class="btn-pick-toggle ${isSelected ? 'btn-remove' : 'btn-add'}" onclick="app.toggleAdvisorPick('${item.id}')">
+                ${isSelected ? '− Remove from portfolio' : '+ Add to my portfolio'}
+              </button>
+            </div>
+          ` : ''}
+        </div>`;
+      });
+
+      html += `</div>`;
+    });
+
+    list.innerHTML = html;
+
+    // Update portfolio summary
+    this.renderPortfolioSummary(selectedItems, amount);
+  },
+
+  calculateSmartAllocation(selectedItems, amount) {
+    const allocations = {};
+    const safe = selectedItems.filter(p => p.tier === 'safe');
+    const growth = selectedItems.filter(p => p.tier === 'growth');
+    const bold = selectedItems.filter(p => p.tier === 'bold');
+
+    // Smart weights: safe gets most, growth moderate, bold small
+    let safePct = 0, growthPct = 0, boldPct = 0;
+
+    if (bold.length > 0 && growth.length > 0 && safe.length > 0) {
+      safePct = 50; growthPct = 30; boldPct = 20;
+    } else if (growth.length > 0 && safe.length > 0) {
+      safePct = 65; growthPct = 35;
+    } else if (bold.length > 0 && safe.length > 0) {
+      safePct = 70; boldPct = 30;
+    } else if (bold.length > 0 && growth.length > 0) {
+      growthPct = 55; boldPct = 45;
+    } else if (safe.length > 0) {
+      safePct = 100;
+    } else if (growth.length > 0) {
+      growthPct = 100;
+    } else {
+      boldPct = 100;
+    }
+
+    // Split evenly within each tier
+    safe.forEach(p => {
+      const pct = Math.round(safePct / safe.length);
+      allocations[p.id] = { pct, dollars: Math.round(amount * pct / 100) };
+    });
+    growth.forEach(p => {
+      const pct = Math.round(growthPct / growth.length);
+      allocations[p.id] = { pct, dollars: Math.round(amount * pct / 100) };
+    });
+    bold.forEach((p, i) => {
+      // Cap individual bold picks at 10%
+      const maxBoldEach = Math.min(Math.round(boldPct / bold.length), 10);
+      allocations[p.id] = { pct: maxBoldEach, dollars: Math.round(amount * maxBoldEach / 100) };
+    });
+
+    // Normalize to 100%
+    const totalPct = Object.values(allocations).reduce((s, a) => s + a.pct, 0);
+    if (totalPct !== 100 && totalPct > 0) {
+      const diff = 100 - totalPct;
+      // Give remainder to the first safe pick, or first growth
+      const first = safe[0] || growth[0] || bold[0];
+      if (first && allocations[first.id]) {
+        allocations[first.id].pct += diff;
+        allocations[first.id].dollars = Math.round(amount * allocations[first.id].pct / 100);
+      }
+    }
+
+    return allocations;
+  },
+
+  renderPortfolioSummary(selectedItems, amount) {
+    const summaryEl = document.getElementById('advisor-portfolio-summary');
+    if (!summaryEl) return;
+
+    if (selectedItems.length === 0) {
+      summaryEl.innerHTML = `<div class="portfolio-empty-state">
+        <p>👆 Tap <strong>+</strong> on any investment above to build your portfolio</p>
+      </div>`;
+      return;
+    }
+
+    const allocations = this.calculateSmartAllocation(selectedItems, amount);
+    const safe = selectedItems.filter(p => p.tier === 'safe');
+    const growth = selectedItems.filter(p => p.tier === 'growth');
+    const bold = selectedItems.filter(p => p.tier === 'bold');
+    const safePct = safe.reduce((s, p) => s + (allocations[p.id]?.pct || 0), 0);
+    const growthPct = growth.reduce((s, p) => s + (allocations[p.id]?.pct || 0), 0);
+    const boldPct = bold.reduce((s, p) => s + (allocations[p.id]?.pct || 0), 0);
+
+    // Risk assessment
+    let riskLevel, riskColor, riskNote;
+    if (boldPct > 40) {
+      riskLevel = 'Aggressive'; riskColor = '#E87B6B';
+      riskNote = 'Your portfolio is heavy on bold picks. Consider adding more index funds to reduce risk.';
+    } else if (boldPct > 20) {
+      riskLevel = 'Moderately Aggressive'; riskColor = '#E8B84B';
+      riskNote = 'A solid mix with some exciting picks. Keep your core in safe investments.';
+    } else if (growthPct + boldPct > 40) {
+      riskLevel = 'Growth-Oriented'; riskColor = '#E8B84B';
+      riskNote = 'Good balance of growth and safety. You\'re positioned for strong long-term returns.';
+    } else {
+      riskLevel = 'Conservative'; riskColor = 'var(--sage)';
+      riskNote = 'A stable, proven approach. Great for building long-term wealth with less stress.';
+    }
+
+    summaryEl.innerHTML = `
+      <div class="portfolio-summary-card">
+        <div class="portfolio-risk-meter">
+          <span class="risk-label">Portfolio risk:</span>
+          <span class="risk-level" style="color:${riskColor}">${riskLevel}</span>
+        </div>
+        <p class="risk-note">${riskNote}</p>
+        <div class="portfolio-tier-bars">
+          ${safePct > 0 ? `<div class="tier-bar-segment" style="width:${safePct}%;background:var(--sage)" title="Safe ${safePct}%"></div>` : ''}
+          ${growthPct > 0 ? `<div class="tier-bar-segment" style="width:${growthPct}%;background:#E8B84B" title="Growth ${growthPct}%"></div>` : ''}
+          ${boldPct > 0 ? `<div class="tier-bar-segment" style="width:${boldPct}%;background:#E87B6B" title="Bold ${boldPct}%"></div>` : ''}
+        </div>
+        <div class="tier-bar-legend">
+          ${safePct > 0 ? `<span class="legend-item"><span class="legend-dot" style="background:var(--sage)"></span>Safe ${safePct}%</span>` : ''}
+          ${growthPct > 0 ? `<span class="legend-item"><span class="legend-dot" style="background:#E8B84B"></span>Growth ${growthPct}%</span>` : ''}
+          ${boldPct > 0 ? `<span class="legend-item"><span class="legend-dot" style="background:#E87B6B"></span>Bold ${boldPct}%</span>` : ''}
+        </div>
+      </div>
+    `;
+  },
+
+  updateAdvisorPicks() {
+    // Legacy — redirect to new method
+    this.showAdvisorPicks();
+  },
+
+  // (old advisor code removed)
+
+  getFullInvestmentCatalog(brokerage) {
+    const catalogs = {
+      fidelity: [
+        // SAFE TIER
+        { id: 'fzrox', ticker: 'FZROX', name: 'Fidelity ZERO Total Market Index', type: 'Index Fund', tier: 'safe', recommended: true, fee: '0.00%', risk: 'Medium', min: '$0', oneLiner: 'Every US company, zero fees. The #1 starting point.', why: 'Owns every publicly traded US company — 2,500+ stocks — at literally zero fees. This is the single best "set and forget" starting point. Fidelity charges nothing, so every dollar you invest goes to work for you.', whatsInside: 'Apple, Microsoft, Amazon, Google, NVIDIA, JPMorgan, Johnson & Johnson, and 2,500+ more companies of all sizes', sector: 'Broad Market' },
+        { id: 'fzilx', ticker: 'FZILX', name: 'Fidelity ZERO International Index', type: 'Index Fund', tier: 'safe', recommended: false, fee: '0.00%', risk: 'Medium', min: '$0', oneLiner: 'International companies, also zero fees. Global diversification.', why: 'The US is only ~60% of the global stock market. This fund covers everything else — Europe, Asia, emerging markets — also at zero fees. Pairing this with FZROX means you own the entire world\'s stock market.', whatsInside: 'Nestlé, Samsung, Toyota, ASML, Novo Nordisk, Taiwan Semiconductor, and 2,000+ international companies', sector: 'International' },
+        { id: 'fxaix', ticker: 'FXAIX', name: 'Fidelity 500 Index (S&P 500)', type: 'Index Fund', tier: 'safe', recommended: false, fee: '0.015%', risk: 'Medium', min: '$0', oneLiner: 'The classic S&P 500 — America\'s 500 biggest companies.', why: 'The classic S&P 500 — tracks the 500 largest US companies. Nearly identical to FZROX in performance but focused on big established companies. Fees are basically zero at 0.015%.', whatsInside: 'Apple, Microsoft, Amazon, Google, Meta, Berkshire Hathaway, and 495 more large-cap companies', sector: 'Large Cap' },
+        // GROWTH TIER
+        { id: 'ftec', ticker: 'FTEC', name: 'Fidelity MSCI Information Tech ETF', type: 'Sector ETF', tier: 'growth', recommended: false, fee: '0.08%', risk: 'Higher', min: '$0', oneLiner: 'Pure tech exposure — NVIDIA, Apple, Microsoft and more.', why: 'Concentrated technology exposure — if you believe tech will continue leading the market. Higher growth potential but more volatile swings. Best as a "boost" alongside a broader fund, not your only holding.', whatsInside: 'Apple, Microsoft, NVIDIA, Broadcom, Salesforce, Adobe, Cisco, and 300+ tech companies', sector: 'Tech' },
+        { id: 'fbalx', ticker: 'FBALX', name: 'Fidelity Balanced Fund', type: 'Balanced Fund', tier: 'safe', recommended: false, fee: '0.49%', risk: 'Lower', min: '$0', oneLiner: 'Stocks + bonds mix — smoother ride, lower growth.', why: 'A mix of ~60% stocks and ~40% bonds. Smoother ride during market dips, but lower growth over time. Good if seeing your account drop 20% would make you panic-sell. Think of it as the "sleep at night" option.', whatsInside: 'A managed mix of US stocks, government bonds, corporate bonds, and short-term investments', sector: 'Balanced' },
+        { id: 'fdis', ticker: 'FDIS', name: 'Fidelity Consumer Discretionary ETF', type: 'Sector ETF', tier: 'growth', recommended: false, fee: '0.08%', risk: 'Higher', min: '$0', oneLiner: 'Retail, entertainment, travel companies. Booms in good economies.', why: 'Companies that sell non-essential goods and services — retail, entertainment, travel. These tend to boom when the economy is strong. Good for a small slice of your portfolio if you\'re bullish on consumer spending.', whatsInside: 'Amazon, Tesla, Home Depot, Nike, McDonald\'s, Starbucks, Booking Holdings', sector: 'Consumer' },
+        // BOLD TIER
+        { id: 'aapl-f', ticker: 'AAPL', name: 'Apple Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'World\'s most valuable company. Ecosystem everyone\'s locked into.', why: 'The world\'s most valuable company. Massive cash reserves, an ecosystem that locks in customers (iPhone + Mac + Watch + Services), and consistent revenue growth. A "blue chip" tech stock that many pros consider a core holding.', sector: 'Tech' },
+        { id: 'msft-f', ticker: 'MSFT', name: 'Microsoft Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'Cloud + AI + Office. Triple growth engine.', why: 'Azure cloud is growing rapidly, AI integration across all products (Copilot), and enterprise software (Office, Teams) is a recurring revenue machine. One of the most diversified tech companies.', sector: 'Tech/Cloud' },
+        { id: 'nvda-f', ticker: 'NVDA', name: 'NVIDIA Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'High', min: '$1', oneLiner: 'The AI chip king. Every AI model runs on their hardware.', why: 'Dominates the AI chip market. Every major AI model runs on NVIDIA GPUs. Data center revenue is exploding. High valuation but enormous growth runway if AI adoption continues.', sector: 'AI/Chips' },
+        { id: 'ko-f', ticker: 'KO', name: 'Coca-Cola Co.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium-Low', min: '$1', oneLiner: 'Buffett\'s favorite. 60+ years of growing dividends.', why: 'Warren Buffett\'s famous pick. Pays dividends like clockwork (60+ years of increases). A global brand that generates cash in any economy. The "boring but reliable" stock.', sector: 'Consumer' },
+        { id: 'jpm-f', ticker: 'JPM', name: 'JPMorgan Chase & Co.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium', min: '$1', oneLiner: 'Largest US bank. Strong dividends, rock-solid management.', why: 'The largest US bank, extremely well-managed. Strong dividend, benefits from rising interest rates, and has its hands in every corner of finance. A solid "anchor" stock.', sector: 'Finance' },
+        { id: 'unh-f', ticker: 'UNH', name: 'UnitedHealth Group', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium', min: '$1', oneLiner: 'Healthcare giant. Recession-proof with aging population tailwind.', why: 'Healthcare is recession-proof and the population is aging. UnitedHealth is the largest health insurer, with Optum adding tech-driven healthcare services. Steady growth for decades.', sector: 'Healthcare' },
+      ],
+      chase: [
+        // SAFE
+        { id: 'target-chase', ticker: 'JPM Target 2065', name: 'JPMorgan SmartRetirement 2065', type: 'Target-Date Fund', tier: 'safe', recommended: true, fee: '0.35%', risk: 'Medium (auto-adjusts)', min: '$0', oneLiner: 'Set it and forget it. Auto-adjusts as you age.', why: 'The ultimate "I don\'t want to think about it" investment. Pick the year you\'ll turn 65 and this fund automatically shifts from aggressive (stocks) to conservative (bonds) over time. One fund, zero decisions needed.', whatsInside: 'Diversified mix of US stocks, international stocks, bonds, and real estate — automatically rebalanced', sector: 'Broad Market' },
+        { id: 'voo-chase', ticker: 'VOO', name: 'Vanguard S&P 500 ETF', type: 'ETF', tier: 'safe', recommended: false, fee: '0.03%', risk: 'Medium', min: '$0', oneLiner: 'The S&P 500 for $3/year per $10K. The classic.', why: 'The 500 largest US companies at rock-bottom cost — $3 per year on a $10,000 investment. More hands-on than a target-date fund but cheaper. The backbone of most professional portfolios.', whatsInside: 'Apple, Microsoft, Amazon, Google, Meta, Berkshire Hathaway, and 494 more', sector: 'Large Cap' },
+        { id: 'schd-chase', ticker: 'SCHD', name: 'Schwab US Dividend Equity ETF', type: 'Dividend ETF', tier: 'safe', recommended: false, fee: '0.06%', risk: 'Medium-Low', min: '$0', oneLiner: 'Dividend payers — quarterly cash, less volatility.', why: 'Companies that consistently pay and grow their dividends — you get quarterly cash payments. Tends to drop less during market crashes. The "sleep at night" fund that still grows over time.', whatsInside: 'Coca-Cola, Pfizer, Cisco, Verizon, Home Depot, and 100+ reliable dividend payers', sector: 'Dividend' },
+        { id: 'vxus-chase', ticker: 'VXUS', name: 'Vanguard Total International Stock ETF', type: 'ETF', tier: 'safe', recommended: false, fee: '0.07%', risk: 'Medium', min: '$0', oneLiner: 'The entire world outside the US. Global diversification.', why: 'Every major international company outside the US. Provides diversification so you\'re not betting everything on one country. When US markets dip, international markets sometimes hold up better.', whatsInside: 'Taiwan Semiconductor, Nestlé, Samsung, Toyota, Novo Nordisk, and 8,000+ international stocks', sector: 'International' },
+        // GROWTH
+        { id: 'qqq-chase', ticker: 'QQQ', name: 'Invesco Nasdaq-100 ETF', type: 'Growth ETF', tier: 'growth', recommended: false, fee: '0.20%', risk: 'Higher', min: '$0', oneLiner: 'Top 100 Nasdaq companies. Tech-heavy growth play.', why: 'The top 100 Nasdaq companies — heavily weighted toward tech. Has outperformed the S&P 500 over the last decade but drops harder during downturns. Use as a growth "boost" (10-25% of portfolio), not your whole investment.', whatsInside: 'Apple, Microsoft, NVIDIA, Amazon, Meta, Broadcom, Tesla, and 93 more', sector: 'Tech/Growth' },
+        { id: 'xlk-chase', ticker: 'XLK', name: 'Technology Select Sector SPDR', type: 'Sector ETF', tier: 'growth', recommended: false, fee: '0.09%', risk: 'Higher', min: '$0', oneLiner: 'Pure tech sector. More concentrated than QQQ.', why: 'Pure tech sector exposure — a focused bet on technology continuing to drive the economy. More concentrated than QQQ, which includes non-tech companies.', whatsInside: 'Apple, Microsoft, NVIDIA, Broadcom, Salesforce, Adobe, and 60+ tech stocks', sector: 'Tech' },
+        // BOLD
+        { id: 'aapl-c', ticker: 'AAPL', name: 'Apple Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'World\'s most valuable company. Ecosystem lock-in king.', why: 'World\'s most valuable company. Massive ecosystem lock-in, Services revenue growing fast, and enormous share buyback program. Many investors consider Apple a "core" individual stock holding.', sector: 'Tech' },
+        { id: 'msft-c', ticker: 'MSFT', name: 'Microsoft Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'Azure + AI Copilot + Office 365. Triple threat.', why: 'Cloud (Azure) + AI (Copilot) + Enterprise (Office 365) = a triple growth engine. One of the most diversified and well-managed tech companies in the world.', sector: 'Tech/Cloud' },
+        { id: 'nvda-c', ticker: 'NVDA', name: 'NVIDIA Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'High', min: '$1', oneLiner: 'AI chip monopoly. Explosive growth.', why: 'The undisputed king of AI chips. Every major AI company runs on NVIDIA hardware. Explosive growth but volatile — a bet on AI being the next big thing (which it probably is).', sector: 'AI/Chips' },
+        { id: 'cost-c', ticker: 'COST', name: 'Costco Wholesale', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium', min: '$1', oneLiner: 'Recession-proof retailer. Loyal membership base.', why: 'Membership model creates loyalty and recurring revenue. Performs well even in recessions because people flock to value. One of the most consistently growing retailers in history.', sector: 'Consumer' },
+        { id: 'v-c', ticker: 'V', name: 'Visa Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium', min: '$1', oneLiner: 'Processes trillions in payments. Pure cash machine.', why: 'The payments network that processes trillions of dollars. Visa doesn\'t take credit risk — they just take a tiny cut of every transaction. A pure cash flow machine.', sector: 'Finance' },
+      ],
+      robinhood: [
+        // SAFE
+        { id: 'vti-rh', ticker: 'VTI', name: 'Vanguard Total Stock Market ETF', type: 'ETF', tier: 'safe', recommended: true, fee: '0.03%', risk: 'Medium', min: '$1', oneLiner: 'Every US company in one ETF. The #1 starting point.', why: 'The ETF version of the most popular index fund in history. For $0.03 per $100/year, you own 4,000+ US companies. Buy fractional shares on Robinhood so any dollar amount works. The single best "buy and forget" investment.', whatsInside: 'Apple, Microsoft, Amazon, Google, NVIDIA, plus 4,000+ companies of all sizes', sector: 'Broad Market' },
+        { id: 'vxus-rh', ticker: 'VXUS', name: 'Vanguard Total International Stock ETF', type: 'ETF', tier: 'safe', recommended: false, fee: '0.07%', risk: 'Medium', min: '$1', oneLiner: 'The rest of the world. Europe, Asia, emerging markets.', why: 'Every major company outside the US. Pairing VXUS with VTI gives you the entire world\'s stock market. Global diversification means you\'re not betting everything on one country.', whatsInside: 'Taiwan Semiconductor, Nestlé, Samsung, Toyota, Novo Nordisk, and 8,000+ international stocks', sector: 'International' },
+        { id: 'voo-rh', ticker: 'VOO', name: 'Vanguard S&P 500 ETF', type: 'ETF', tier: 'safe', recommended: false, fee: '0.03%', risk: 'Medium', min: '$1', oneLiner: 'The S&P 500. America\'s 500 biggest, most proven companies.', why: 'The 500 biggest US companies — the classic, proven index fund choice. Slightly less diversified than VTI but holds the companies most people know and trust. Nearly identical long-term performance.', whatsInside: 'Apple, Microsoft, Amazon, Google, Meta, and 495 other large-cap companies', sector: 'Large Cap' },
+        { id: 'schd-rh', ticker: 'SCHD', name: 'Schwab US Dividend Equity ETF', type: 'Dividend ETF', tier: 'safe', recommended: false, fee: '0.06%', risk: 'Medium-Low', min: '$1', oneLiner: 'Dividend growers. Quarterly cash, less volatility.', why: 'Reliable companies that pay and grow dividends every quarter. Less volatile — your account won\'t swing as wildly. The dividends get reinvested automatically, compounding your returns.', whatsInside: 'Coca-Cola, Pfizer, Home Depot, Cisco, Verizon, and 100+ dividend growers', sector: 'Dividend' },
+        // GROWTH
+        { id: 'qqq-rh', ticker: 'QQQ', name: 'Invesco Nasdaq-100 ETF', type: 'Growth ETF', tier: 'growth', recommended: false, fee: '0.20%', risk: 'Higher', min: '$1', oneLiner: 'Top 100 Nasdaq. Tech-heavy with big upside potential.', why: 'Top 100 Nasdaq companies — heavy tech concentration. Has outperformed broader indexes recently but dropped harder in 2022. Use as a growth "boost" (10-25% of your portfolio), not your entire investment.', whatsInside: 'Apple, Microsoft, NVIDIA, Amazon, Meta, Tesla, Broadcom, and 93 more', sector: 'Tech/Growth' },
+        { id: 'arkk-rh', ticker: 'ARKK', name: 'ARK Innovation ETF', type: 'Thematic ETF', tier: 'growth', recommended: false, fee: '0.75%', risk: 'Very High', min: '$1', oneLiner: 'Disruptive innovation — AI, genomics, robotics. Moonshot.', why: 'A bet on disruptive innovation — AI, genomics, robotics, fintech. Very volatile and higher fees, but massive upside if these sectors boom. Only use as a small (5-10%) "moonshot" position.', whatsInside: 'Tesla, Roku, Coinbase, UiPath, Block, Twilio, and ~30 high-growth disruptors', sector: 'Innovation' },
+        { id: 'qqm-rh', ticker: 'QQMG', name: 'Invesco Nasdaq Next Gen 100 ETF', type: 'Growth ETF', tier: 'growth', recommended: false, fee: '0.15%', risk: 'Higher', min: '$1', oneLiner: 'The next QQQ — mid-cap Nasdaq growth companies.', why: 'While QQQ holds the top 100 Nasdaq companies, QQMG holds the NEXT 100. These are mid-cap growth companies that could become the next NVIDIA or Tesla. More growth potential but also more risk. Think of it as "QQQ\'s younger, scrappier sibling."', whatsInside: 'Trade Desk, Datadog, Zscaler, MongoDB, CrowdStrike, and 95 more up-and-coming tech companies', sector: 'Mid-Cap Growth' },
+        // BOLD
+        { id: 'aapl-rh', ticker: 'AAPL', name: 'Apple Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'World\'s most valuable company. $1 buys a fractional share.', why: 'The world\'s most valuable company. Ecosystem lock-in (iPhone + Mac + Watch + Services) means customers rarely leave. Massive cash pile, consistent buybacks, and growing Services revenue.', sector: 'Tech' },
+        { id: 'msft-rh', ticker: 'MSFT', name: 'Microsoft Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'Cloud + AI + Office. Safest big tech bet.', why: 'Azure cloud is growing fast, AI Copilot is being embedded in everything, and Office 365 is a subscription cash machine. One of the safest big tech bets.', sector: 'Tech/Cloud' },
+        { id: 'nvda-rh', ticker: 'NVDA', name: 'NVIDIA Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'High', min: '$1', oneLiner: 'AI chip king. High risk, potentially massive reward.', why: 'Dominates AI chip market. Data center revenue is exploding. High valuation but if AI is real (it is), NVIDIA is the "pick and shovel" supplier of the AI gold rush.', sector: 'AI/Chips' },
+        { id: 'amzn-rh', ticker: 'AMZN', name: 'Amazon.com Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'E-commerce + Cloud + Ads. Almost a diversified fund itself.', why: 'AWS (cloud) is a profit machine, e-commerce dominance is unmatched, and advertising is growing fast. Amazon operates in so many sectors it\'s almost a diversified fund by itself.', sector: 'Tech' },
+        { id: 'ko-rh', ticker: 'KO', name: 'Coca-Cola Co.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium-Low', min: '$1', oneLiner: 'Buffett\'s pick. 60+ years of growing dividends.', why: 'Warren Buffett\'s legendary pick. 60+ consecutive years of dividend increases. Global brand that generates cash in any economy. The "boring but makes you money" stock.', sector: 'Consumer' },
+        { id: 'googl-rh', ticker: 'GOOGL', name: 'Alphabet (Google)', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$1', oneLiner: 'Search + YouTube + Cloud + AI. Cash flow machine.', why: 'Search monopoly, YouTube dominance, cloud growth, and Waymo (self-driving). Generates enormous free cash flow and is investing heavily in AI.', sector: 'Tech' },
+        { id: 'tsla-rh', ticker: 'TSLA', name: 'Tesla Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Very High', min: '$1', oneLiner: 'EVs + Energy + AI. Love it or hate it — never boring.', why: 'The most polarizing stock on the market. Leading EV maker with energy storage and AI ambitions. Can swing 10% in a single day. Only for investors who can stomach extreme volatility and believe in the long-term vision.', sector: 'EVs/Energy' },
+      ],
+      vanguard: [
+        // SAFE
+        { id: 'vtsax-v', ticker: 'VTSAX', name: 'Vanguard Total Stock Market Index', type: 'Mutual Fund', tier: 'safe', recommended: true, fee: '0.04%', risk: 'Medium', min: '$3,000 (or VTI for $0)', oneLiner: 'The OG index fund. 4,000+ US companies. Near-zero fees.', why: 'The original total market index fund — created by Vanguard founder Jack Bogle, the man who proved simple, low-cost investing beats expensive stock pickers. Owns 4,000+ US companies. If you don\'t have $3,000 yet, buy VTI (the ETF version) with any amount.', whatsInside: 'Apple, Microsoft, Amazon, Google, NVIDIA, and 4,000+ US companies of all sizes', sector: 'Broad Market' },
+        { id: 'vtiax-v', ticker: 'VTIAX', name: 'Vanguard Total International Stock Index', type: 'Mutual Fund', tier: 'safe', recommended: false, fee: '0.11%', risk: 'Medium', min: '$3,000 (or VXUS for $0)', oneLiner: 'International markets. Global diversification with VTSAX.', why: 'Covers every major company outside the US. Financial experts recommend 20-40% international exposure. Pairs perfectly with VTSAX for total global coverage.', whatsInside: 'Taiwan Semiconductor, Nestlé, Samsung, ASML, Toyota, and 8,000+ companies worldwide', sector: 'International' },
+        { id: 'vfiax-v', ticker: 'VFIAX', name: 'Vanguard 500 Index Admiral', type: 'Mutual Fund', tier: 'safe', recommended: false, fee: '0.04%', risk: 'Medium', min: '$3,000 (or VOO for $0)', oneLiner: 'The original S&P 500 fund. Blue-chip America.', why: 'The original S&P 500 index fund. Tracks the 500 biggest US companies. Performance is nearly identical to VTSAX over long periods. A classic, trusted core holding.', whatsInside: 'Apple, Microsoft, Amazon, Google, Meta, and 495 more blue-chip companies', sector: 'Large Cap' },
+        { id: 'vbtlx-v', ticker: 'VBTLX', name: 'Vanguard Total Bond Market Index', type: 'Bond Fund', tier: 'safe', recommended: false, fee: '0.05%', risk: 'Lower', min: '$3,000 (or BND for $0)', oneLiner: 'Bonds — the seatbelt of investing. Rarely crashes.', why: 'US government and corporate bonds. The "seatbelt" of investing — barely grows but rarely crashes. Most young investors don\'t need much in bonds, but adding 10-20% smooths out the ride if you\'re risk-averse.', whatsInside: 'US Treasury bonds, corporate bonds, mortgage-backed securities', sector: 'Bonds' },
+        // GROWTH
+        { id: 'vgt-v', ticker: 'VGT', name: 'Vanguard Information Technology ETF', type: 'Sector ETF', tier: 'growth', recommended: false, fee: '0.10%', risk: 'Higher', min: '$0', oneLiner: 'Tech sector ETF — 300+ tech companies in one fund.', why: 'Concentrated technology exposure for investors who want more tech without picking individual stocks. Higher growth potential but more volatile. Use as a 10-25% "tilt" in your portfolio.', whatsInside: 'Apple, Microsoft, NVIDIA, Broadcom, Salesforce, Adobe, and 300+ tech companies', sector: 'Tech' },
+        { id: 'vwo-v', ticker: 'VWO', name: 'Vanguard Emerging Markets ETF', type: 'ETF', tier: 'growth', recommended: false, fee: '0.08%', risk: 'Higher', min: '$0', oneLiner: 'China, India, Brazil, Taiwan. Developing economy growth.', why: 'Companies in developing economies — China, India, Brazil, Taiwan. Higher growth potential as these economies industrialize, but also more volatile. A small position (5-10%) adds a growth kicker.', whatsInside: 'Taiwan Semiconductor, Tencent, Alibaba, Reliance Industries, and 5,000+ emerging market stocks', sector: 'Emerging Markets' },
+        // BOLD
+        { id: 'aapl-v', ticker: 'AAPL', name: 'Apple Inc.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$0', oneLiner: 'World\'s most valuable company. Ecosystem dominance.', why: 'World\'s most valuable company with ecosystem lock-in and massive recurring Services revenue. Available through Vanguard\'s brokerage for individual stock purchases.', sector: 'Tech' },
+        { id: 'msft-v', ticker: 'MSFT', name: 'Microsoft Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Higher', min: '$0', oneLiner: 'Cloud + AI + Enterprise. Triple growth engine.', why: 'Cloud (Azure) + AI (Copilot) + Enterprise (Office 365). Triple growth engine with strong recurring revenue. One of the safest mega-cap tech stocks.', sector: 'Tech/Cloud' },
+        { id: 'nvda-v', ticker: 'NVDA', name: 'NVIDIA Corp.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'High', min: '$0', oneLiner: 'AI chip monopoly. Center of the biggest tech shift ever.', why: 'AI chip monopoly with explosive data center growth. High valuation but positioned at the center of the biggest technology shift in decades.', sector: 'AI/Chips' },
+        { id: 'jpm-v', ticker: 'JPM', name: 'JPMorgan Chase & Co.', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium', min: '$0', oneLiner: 'Largest US bank. Strong dividends, well managed.', why: 'Largest US bank, excellent management, strong dividend. Benefits from rising interest rates and has its hands in every corner of finance.', sector: 'Finance' },
+        { id: 'unh-v', ticker: 'UNH', name: 'UnitedHealth Group', type: 'Individual Stock', tier: 'bold', recommended: false, fee: '$0', risk: 'Medium', min: '$0', oneLiner: 'Healthcare giant. Aging population = decades of growth.', why: 'Largest health insurer with Optum adding tech-driven services. Healthcare is recession-proof and the aging population provides decades of tailwind.', sector: 'Healthcare' },
+      ],
+    };
+
+    return catalogs[brokerage] || catalogs.fidelity;
+  },
+
+  getTotalInvested() {
+    return this.state.investments.reduce((sum, inv) => sum + inv.amount, 0);
+  },
+
+  getProjectedValue() {
+    const ob = this.state.onboarding;
+    const totalNow = this.getTotalInvested();
+    const monthly = ob.investType === 'monthly' ? ob.monthlyAmount : (ob.investType === 'unsure' ? 5 : 0);
+    const futureContributions = this.calcProjection(monthly, 10);
+    const existingGrowth = Math.round(totalNow * Math.pow(1.07, 10));
+    return futureContributions + existingGrowth;
+  },
+
+  // Determine experience level from onboarding answers
+  getExperienceLevel() {
+    const standing = this.state.onboarding.currentStanding;
+    const goal = this.state.onboarding.investingGoal;
+    // Beginner: hasn't started or saved a little
+    if (standing === 'zero' || standing === 'little') return 'beginner';
+    // Intermediate: started recently or learning
+    if (standing === 'started') return 'intermediate';
+    // Advanced: been investing consistently
+    if (standing === 'consistent') return 'advanced';
+    return 'beginner';
+  },
+
+  // Get personalized fund/stock recommendations
+  getRecommendations() {
+    const brokerage = this.state.onboarding.brokerage || 'fidelity';
+    const level = this.getExperienceLevel();
+    const monthly = this.state.onboarding.investType === 'monthly' ? this.state.onboarding.monthlyAmount : (this.state.onboarding.investType === 'unsure' ? 5 : this.state.onboarding.onetimeAmount);
+    const goal = this.state.onboarding.investingGoal;
+
+    const recommendations = {
+      beginner: {
+        fidelity: {
+          primary: { ticker: 'FZROX', name: 'Fidelity ZERO Total Market Index', type: 'Index Fund', fee: '0.00%', why: 'Owns 2,500+ US companies in one fund. Zero fees — literally $0. The simplest way to own the whole market.' },
+          secondary: { ticker: 'FZILX', name: 'Fidelity ZERO International Index', type: 'Index Fund', fee: '0.00%', why: 'Adds international companies to your portfolio for diversification. Also zero fees.' },
+          account: 'Roth IRA',
+          allocation: `Put 80% ($${Math.round(monthly * 0.8)}/mo) into FZROX, 20% ($${Math.round(monthly * 0.2)}/mo) into FZILX`,
+          setupTime: '~10 min',
+        },
+        chase: {
+          primary: { ticker: 'JPMCB Target Date Fund', name: 'JPMorgan SmartRetirement Fund', type: 'Target-Date Fund', fee: '0.35%', why: 'Automatically adjusts your mix of stocks & bonds as you age. Set it and forget it.' },
+          secondary: { ticker: 'JEPIX', name: 'JPMorgan Equity Premium Income', type: 'Income Fund', fee: '0.35%', why: 'A diversified fund that also generates income. Good for steady growth.' },
+          account: 'Self-Directed Investing',
+          allocation: `Put 100% ($${monthly}/mo) into the Target Date Fund closest to your retirement year (2065 for most college students)`,
+          setupTime: '~15 min',
+        },
+        robinhood: {
+          primary: { ticker: 'VTI', name: 'Vanguard Total Stock Market ETF', type: 'ETF', fee: '0.03%', why: 'Owns every publicly traded US company (~4,000 stocks). One of the cheapest ETFs ever created.' },
+          secondary: { ticker: 'VXUS', name: 'Vanguard Total International Stock ETF', type: 'ETF', fee: '0.07%', why: 'Covers the rest of the world — Europe, Asia, emerging markets. Essential diversification.' },
+          account: 'Individual Brokerage or IRA',
+          allocation: `Put 80% ($${Math.round(monthly * 0.8)}/mo) into VTI, 20% ($${Math.round(monthly * 0.2)}/mo) into VXUS`,
+          setupTime: '~5 min',
+        },
+        vanguard: {
+          primary: { ticker: 'VTSAX', name: 'Vanguard Total Stock Market Index', type: 'Mutual Fund', fee: '0.04%', why: 'The original index fund gold standard. Owns 4,000+ US companies for near-zero cost.' },
+          secondary: { ticker: 'VTIAX', name: 'Vanguard Total International Stock Index', type: 'Mutual Fund', fee: '0.11%', why: 'Covers international markets for global diversification. Pairs perfectly with VTSAX.' },
+          account: 'Roth IRA',
+          allocation: `Put 80% ($${Math.round(monthly * 0.8)}/mo) into VTSAX, 20% ($${Math.round(monthly * 0.2)}/mo) into VTIAX`,
+          setupTime: '~15 min',
+        },
+      },
+      intermediate: {
+        fidelity: {
+          primary: { ticker: 'FZROX', name: 'Fidelity ZERO Total Market', type: 'Index Fund (Core)', fee: '0.00%', why: 'Your core holding. Broad US market exposure at zero cost.' },
+          secondary: { ticker: 'FTEC', name: 'Fidelity MSCI Info Tech ETF', type: 'Sector ETF', fee: '0.08%', why: 'Tilts toward tech growth — Apple, Microsoft, NVIDIA. Higher growth potential.' },
+          extra: [
+            { ticker: 'FZILX', name: 'Fidelity ZERO International', fee: '0.00%' },
+            { ticker: 'FXAIX', name: 'Fidelity 500 Index (S&P 500)', fee: '0.015%' },
+          ],
+          account: 'Roth IRA',
+          allocation: `60% FZROX (core), 20% FTEC (growth), 20% FZILX (international)`,
+          setupTime: '~10 min',
+        },
+        chase: {
+          primary: { ticker: 'VOO', name: 'Vanguard S&P 500 ETF', type: 'ETF (Core)', fee: '0.03%', why: 'The 500 largest US companies. A proven core holding available on Chase.' },
+          secondary: { ticker: 'QQQ', name: 'Invesco Nasdaq-100 ETF', type: 'Growth ETF', fee: '0.20%', why: 'Heavy tech exposure — top 100 Nasdaq companies. Higher growth, slightly more volatile.' },
+          extra: [
+            { ticker: 'SCHD', name: 'Schwab US Dividend Equity', fee: '0.06%' },
+          ],
+          account: 'Self-Directed Investing',
+          allocation: `60% VOO (core), 25% QQQ (growth), 15% SCHD (dividends)`,
+          setupTime: '~15 min',
+        },
+        robinhood: {
+          primary: { ticker: 'VOO', name: 'Vanguard S&P 500 ETF', type: 'ETF (Core)', fee: '0.03%', why: 'Core S&P 500 exposure. The backbone of most portfolios.' },
+          secondary: { ticker: 'QQQ', name: 'Invesco Nasdaq-100 ETF', type: 'Growth ETF', fee: '0.20%', why: 'Tech-heavy growth. Apple, Google, Amazon, NVIDIA all in one.' },
+          extra: [
+            { ticker: 'SCHD', name: 'Schwab Dividend Equity', fee: '0.06%' },
+            { ticker: 'VTI', name: 'Vanguard Total Market', fee: '0.03%' },
+          ],
+          account: 'Individual Brokerage or IRA',
+          allocation: `50% VOO (core), 30% QQQ (growth), 20% SCHD (dividends)`,
+          setupTime: '~5 min',
+        },
+        vanguard: {
+          primary: { ticker: 'VTSAX', name: 'Vanguard Total Stock Market', type: 'Mutual Fund (Core)', fee: '0.04%', why: 'Your core position. Own the entire US stock market.' },
+          secondary: { ticker: 'VGTAX', name: 'Vanguard Growth Index', type: 'Growth Fund', fee: '0.05%', why: 'Tilts toward growth companies for higher return potential.' },
+          extra: [
+            { ticker: 'VTIAX', name: 'Vanguard Total International', fee: '0.11%' },
+            { ticker: 'VIGAX', name: 'Vanguard Growth Index Admiral', fee: '0.05%' },
+          ],
+          account: 'Roth IRA',
+          allocation: `60% VTSAX (core), 25% VGTAX (growth), 15% VTIAX (international)`,
+          setupTime: '~15 min',
+        },
+      },
+      advanced: {
+        fidelity: {
+          primary: { ticker: 'FZROX', name: 'Fidelity ZERO Total Market', type: 'Core (60%)', fee: '0.00%', why: 'Core position — broad US market at zero cost.' },
+          secondary: { ticker: 'Individual Stocks', name: 'Pick 3-5 Companies You Believe In', type: 'Individual Stocks (20%)', fee: '$0/trade', why: 'Allocate a portion to individual companies you\'ve researched.' },
+          stocks: [
+            { ticker: 'AAPL', name: 'Apple', sector: 'Tech', why: 'Massive cash reserves, ecosystem lock-in, consistent growth' },
+            { ticker: 'MSFT', name: 'Microsoft', sector: 'Tech/Cloud', why: 'Azure cloud dominance, AI integration, enterprise revenue' },
+            { ticker: 'AMZN', name: 'Amazon', sector: 'E-commerce/Cloud', why: 'AWS cloud leader, e-commerce dominance, advertising growth' },
+            { ticker: 'GOOGL', name: 'Alphabet (Google)', sector: 'Tech/AI', why: 'Search monopoly, YouTube, AI leadership, strong cash flow' },
+            { ticker: 'NVDA', name: 'NVIDIA', sector: 'Semiconductors/AI', why: 'AI chip dominance, data center growth, long-term AI tailwind' },
+            { ticker: 'JPM', name: 'JPMorgan Chase', sector: 'Finance', why: 'Largest US bank, strong dividends, well-managed' },
+            { ticker: 'UNH', name: 'UnitedHealth', sector: 'Healthcare', why: 'Healthcare leader, aging population tailwind, steady growth' },
+            { ticker: 'KO', name: 'Coca-Cola', sector: 'Consumer', why: 'Warren Buffett favorite, steady dividends, global brand' },
+          ],
+          extra: [
+            { ticker: 'FTEC', name: 'Fidelity Tech ETF', fee: '0.08%' },
+            { ticker: 'FZILX', name: 'Fidelity ZERO International', fee: '0.00%' },
+          ],
+          account: 'Roth IRA + Taxable Brokerage',
+          allocation: `60% FZROX (core), 20% individual stocks (3-5 picks), 20% FZILX (international)`,
+          setupTime: '~20 min',
+          warning: 'Never put more than 5% of your portfolio into a single stock. Individual stocks are riskier — keep your core in index funds.',
+        },
+        chase: {
+          primary: { ticker: 'VOO', name: 'S&P 500 ETF', type: 'Core (50%)', fee: '0.03%', why: 'Core position in America\'s largest companies.' },
+          secondary: { ticker: 'Individual Stocks', name: 'Pick 3-5 Companies', type: 'Individual Stocks (25%)', fee: '$0/trade', why: 'Research-backed individual stock picks for higher growth potential.' },
+          stocks: [
+            { ticker: 'AAPL', name: 'Apple', sector: 'Tech', why: 'Ecosystem dominance, services revenue growth, massive buybacks' },
+            { ticker: 'MSFT', name: 'Microsoft', sector: 'Tech/Cloud', why: 'Cloud + AI leader, enterprise software moat' },
+            { ticker: 'COST', name: 'Costco', sector: 'Retail', why: 'Membership model, loyal customers, recession-resistant' },
+            { ticker: 'V', name: 'Visa', sector: 'Fintech', why: 'Payments network monopoly, cash flow machine' },
+            { ticker: 'NVDA', name: 'NVIDIA', sector: 'AI/Chips', why: 'AI infrastructure monopoly, enormous growth runway' },
+            { ticker: 'DIS', name: 'Disney', sector: 'Entertainment', why: 'Iconic brands, parks recovery, streaming scale' },
+          ],
+          extra: [
+            { ticker: 'QQQ', name: 'Nasdaq-100 ETF', fee: '0.20%' },
+            { ticker: 'SCHD', name: 'Dividend ETF', fee: '0.06%' },
+          ],
+          account: 'Self-Directed + Roth IRA',
+          allocation: `50% VOO (core), 25% individual stocks (3-5 picks), 25% QQQ (growth)`,
+          setupTime: '~20 min',
+          warning: 'Keep at least 50% in index funds. Individual stocks should be companies you understand and believe in long-term.',
+        },
+        robinhood: {
+          primary: { ticker: 'VTI', name: 'Total Market ETF', type: 'Core (50%)', fee: '0.03%', why: 'Broad market foundation. Never skip this even with individual stocks.' },
+          secondary: { ticker: 'Individual Stocks', name: 'Pick 3-5 Companies', type: 'Individual Stocks (30%)', fee: '$0/trade', why: 'Robinhood makes individual stock buying easy — just stay disciplined.' },
+          stocks: [
+            { ticker: 'AAPL', name: 'Apple', sector: 'Tech', why: 'Services growth, AR/VR future, most loyal customer base on earth' },
+            { ticker: 'NVDA', name: 'NVIDIA', sector: 'AI/Chips', why: 'The "picks and shovels" of the AI gold rush' },
+            { ticker: 'MSFT', name: 'Microsoft', sector: 'Enterprise/AI', why: 'OpenAI partnership, Azure growth, enterprise moat' },
+            { ticker: 'AMZN', name: 'Amazon', sector: 'Everything', why: 'AWS + retail + ads — three businesses in one' },
+            { ticker: 'GOOGL', name: 'Google', sector: 'Search/AI', why: 'Search monopoly + YouTube + AI = hard to beat' },
+            { ticker: 'TSLA', name: 'Tesla', sector: 'EV/Energy', why: 'EV leader, energy storage, high risk/high reward' },
+            { ticker: 'AMD', name: 'AMD', sector: 'Chips', why: 'Rising AI chip competitor, strong server growth' },
+          ],
+          extra: [
+            { ticker: 'QQQ', name: 'Nasdaq-100 ETF', fee: '0.20%' },
+            { ticker: 'VXUS', name: 'International ETF', fee: '0.07%' },
+          ],
+          account: 'Individual Brokerage + IRA',
+          allocation: `50% VTI (core), 30% individual stocks (3-5 picks), 20% VXUS (international)`,
+          setupTime: '~10 min',
+          warning: 'Robinhood makes trading too easy — resist the urge to check daily. Set your positions and let them grow.',
+        },
+        vanguard: {
+          primary: { ticker: 'VTSAX', name: 'Total Stock Market', type: 'Core (55%)', fee: '0.04%', why: 'Vanguard\'s flagship fund. The core of any serious portfolio.' },
+          secondary: { ticker: 'Individual Stocks via VTI + ETFs', name: 'Sector Tilts', type: 'ETF Tilts (25%)', fee: '0.03-0.10%', why: 'Vanguard is best for fund-based investing. Use sector ETFs for targeted exposure.' },
+          stocks: [
+            { ticker: 'VGT', name: 'Vanguard Info Tech ETF', sector: 'Tech', why: 'Tech sector tilt — Apple, Microsoft, NVIDIA in one ETF' },
+            { ticker: 'VHT', name: 'Vanguard Health Care ETF', sector: 'Healthcare', why: 'Aging population = growing healthcare spending' },
+            { ticker: 'VIG', name: 'Vanguard Dividend Appreciation', sector: 'Dividends', why: 'Companies that consistently grow their dividends' },
+          ],
+          extra: [
+            { ticker: 'VTIAX', name: 'Total International', fee: '0.11%' },
+            { ticker: 'VBTLX', name: 'Total Bond Market', fee: '0.05%' },
+          ],
+          account: 'Roth IRA + Taxable',
+          allocation: `55% VTSAX (core), 25% sector ETFs (VGT/VHT/VIG), 20% VTIAX (international)`,
+          setupTime: '~20 min',
+          warning: 'Vanguard\'s strength is long-term fund investing. Stick with their ETFs/mutual funds for the best experience.',
+        },
+      },
+    };
+
+    return recommendations[level]?.[brokerage] || recommendations.beginner.fidelity;
+  },
+
+  renderStrategy() {
+    const ob = this.state.onboarding;
+    const brokerage = ob.brokerage || 'fidelity';
+    const level = this.getExperienceLevel();
+    const rec = this.getRecommendations();
+    const monthly = ob.investType === 'monthly' ? ob.monthlyAmount : (ob.investType === 'unsure' ? 5 : ob.onetimeAmount);
+
+    const levelLabels = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Experienced' };
+    const brokerageNames = { fidelity: 'Fidelity', chase: 'Chase', robinhood: 'Robinhood', vanguard: 'Vanguard' };
+
+    let html = `
+      <div class="strategy-badge">${levelLabels[level]} Strategy · ${brokerageNames[brokerage]}</div>
+      <div class="strategy-summary">
+        <p class="strategy-account"><strong>Account type:</strong> ${rec.account}</p>
+        <p class="strategy-allocation"><strong>How to split your money:</strong> ${rec.allocation}</p>
+      </div>
+      <div class="strategy-picks">
+        <div class="pick-card primary-pick">
+          <div class="pick-header">
+            <span class="pick-ticker">${rec.primary.ticker}</span>
+            <span class="pick-fee">Fee: ${rec.primary.fee}</span>
+          </div>
+          <span class="pick-name">${rec.primary.name}</span>
+          <span class="pick-type">${rec.primary.type}</span>
+          <p class="pick-why">${rec.primary.why}</p>
+        </div>
+    `;
+
+    if (level !== 'advanced' || rec.secondary.ticker !== 'Individual Stocks') {
+      html += `
+        <div class="pick-card secondary-pick">
+          <div class="pick-header">
+            <span class="pick-ticker">${rec.secondary.ticker}</span>
+            <span class="pick-fee">Fee: ${rec.secondary.fee}</span>
+          </div>
+          <span class="pick-name">${rec.secondary.name}</span>
+          <span class="pick-type">${rec.secondary.type}</span>
+          <p class="pick-why">${rec.secondary.why}</p>
+        </div>
+      `;
+    }
+
+    // Show individual stock picks for advanced users
+    if (level === 'advanced' && rec.stocks) {
+      html += `
+        <div class="stocks-section">
+          <h4 class="stocks-title">📈 Individual Stock Ideas</h4>
+          <p class="stocks-disclaimer">${rec.warning}</p>
+          <div class="stocks-grid">
+            ${rec.stocks.map(s => `
+              <div class="stock-chip">
+                <div class="stock-chip-header">
+                  <span class="stock-ticker">${s.ticker}</span>
+                  <span class="stock-sector">${s.sector}</span>
+                </div>
+                <span class="stock-name">${s.name}</span>
+                <p class="stock-why">${s.why}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Show extra picks for intermediate
+    if (level === 'intermediate' && rec.extra) {
+      html += `
+        <div class="extra-picks">
+          <h4 class="extra-title">Also consider</h4>
+          ${rec.extra.map(e => `
+            <div class="extra-pick-row">
+              <span class="extra-ticker">${e.ticker}</span>
+              <span class="extra-name">${e.name}</span>
+              <span class="extra-fee">${e.fee}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    html += `</div><span class="strategy-time">${rec.setupTime} to set up</span>`;
+
+    const card = document.getElementById('strategy-card');
+    card.innerHTML = html;
+  },
+
+  getMissions() {
+    const brokerage = this.state.onboarding.brokerage || 'fidelity';
+    const level = this.getExperienceLevel();
+    const monthly = this.state.onboarding.investType === 'monthly' ? this.state.onboarding.monthlyAmount : (this.state.onboarding.investType === 'unsure' ? 5 : this.state.onboarding.onetimeAmount);
+    const rec = this.getRecommendations();
+
+    const missionSets = {
+      beginner: {
+        fidelity: [
+          {
+            id: 'open', title: 'Open a Fidelity Roth IRA', time: '~10 min',
+            desc: 'Create your free account and open a Roth IRA.',
+            steps: [
+              'Go to <strong>fidelity.com</strong> and click "Open an Account"',
+              'Select <strong>"Roth IRA"</strong> as your account type',
+              'Enter your personal info (name, SSN, address, DOB)',
+              'Choose <strong>"Fidelity Government Money Market Fund"</strong> as your core position (this is just where cash sits — you\'ll invest it next)',
+              'Set up your username and password',
+              'You\'re done! Your Roth IRA is now open and ready to fund',
+            ],
+          },
+          {
+            id: 'fund', title: `Deposit $${monthly} into your Roth IRA`, time: '~5 min',
+            desc: 'Link your bank and transfer your first contribution.',
+            steps: [
+              'Log into <strong>Fidelity.com</strong> or the Fidelity app',
+              'Go to <strong>"Accounts & Trade" → "Transfer"</strong>',
+              'Select <strong>"Transfer or deposit money"</strong>',
+              'Choose your linked bank account as the source',
+              'Choose your <strong>Roth IRA</strong> as the destination',
+              `Enter <strong>$${monthly}</strong> as the amount`,
+              'Click <strong>"Submit"</strong> — money typically arrives in 1-3 business days',
+            ],
+          },
+          {
+            id: 'invest', title: 'Invest in FZROX (Total Market Index)', time: '~3 min',
+            desc: 'Put your money into a zero-fee fund that owns 2,500+ companies.',
+            steps: [
+              'Once your deposit clears, go to your <strong>Roth IRA</strong> account',
+              'Click <strong>"Trade"</strong> at the top',
+              'In the search bar, type <strong>"FZROX"</strong>',
+              'Select <strong>"Fidelity ZERO Total Market Index Fund"</strong>',
+              'Choose <strong>"Buy"</strong>',
+              'Select <strong>"Dollars"</strong> and enter your full available balance',
+              'Review and click <strong>"Place Order"</strong>',
+              '🎉 You now own a tiny piece of 2,500+ companies!',
+            ],
+          },
+          {
+            id: 'automate', title: 'Set up automatic investing', time: '~5 min',
+            desc: 'Automate your monthly contributions so you never have to think about it.',
+            steps: [
+              'In Fidelity, go to <strong>"Accounts & Trade" → "Account Features"</strong>',
+              'Select <strong>"Automatic Transfers"</strong> under "Money Movement"',
+              'Click <strong>"Set up automatic investment"</strong>',
+              'Choose your <strong>bank account</strong> as the source',
+              'Choose your <strong>Roth IRA</strong> as the destination',
+              `Set amount to <strong>$${monthly}</strong> and frequency to <strong>Monthly</strong>`,
+              'Pick a day (1st or 15th of each month works great)',
+              'Under <strong>"Investment Selection"</strong>, choose <strong>FZROX</strong>',
+              'Confirm — your investing is now 100% automated!',
+            ],
+          },
+        ],
+        chase: [
+          {
+            id: 'open', title: 'Open a Chase Self-Directed Account', time: '~15 min',
+            desc: 'Set up your investing account through Chase.',
+            steps: [
+              'Log into <strong>chase.com</strong> with your existing Chase login (or create one)',
+              'Click <strong>"Invest"</strong> in the top navigation',
+              'Select <strong>"Self-Directed Investing"</strong>',
+              'Choose account type: pick <strong>"Individual"</strong> to start, or <strong>"Roth IRA"</strong> if you want tax-free growth',
+              'Fill out the application (takes ~5 minutes)',
+              'Agree to the terms and submit',
+              'Your account will be set up within minutes if you already bank with Chase',
+            ],
+          },
+          {
+            id: 'fund', title: `Deposit $${monthly}`, time: '~5 min',
+            desc: 'Move money from your Chase checking into your investment account.',
+            steps: [
+              'From your Chase dashboard, go to your <strong>investment account</strong>',
+              'Click <strong>"Move money"</strong> or <strong>"Transfer"</strong>',
+              'Select your <strong>Chase checking account</strong> as the source',
+              `Enter <strong>$${monthly}</strong>`,
+              'Submit the transfer — since it\'s within Chase, it\'s usually instant',
+            ],
+          },
+          {
+            id: 'invest', title: 'Buy your target-date fund', time: '~5 min',
+            desc: 'Pick a fund that automatically manages itself based on your retirement year.',
+            steps: [
+              'In your investment account, click <strong>"Trade"</strong>',
+              'Search for <strong>"JPMorgan SmartRetirement 2065"</strong> (or the year closest to when you turn 65)',
+              'Select <strong>"Buy"</strong>',
+              'Enter your full available balance as the amount',
+              'Review the order and <strong>"Submit"</strong>',
+              'This fund automatically shifts from stocks to bonds as you age — true set-and-forget',
+            ],
+          },
+          {
+            id: 'automate', title: 'Set up automatic investing', time: '~5 min',
+            desc: 'Schedule recurring transfers so investing happens automatically.',
+            steps: [
+              'In your Chase investment account, look for <strong>"Automatic investing"</strong> or <strong>"Recurring transfers"</strong>',
+              `Set up a <strong>monthly transfer of $${monthly}</strong> from your checking`,
+              'Enable <strong>"Auto-invest"</strong> so transferred money buys your target-date fund automatically',
+              'Choose a recurring date (right after payday works best)',
+              'Confirm and you\'re on autopilot!',
+            ],
+          },
+        ],
+        robinhood: [
+          {
+            id: 'open', title: 'Download Robinhood & sign up', time: '~5 min',
+            desc: 'Get the app and create your account.',
+            steps: [
+              'Download <strong>Robinhood</strong> from the App Store or Google Play',
+              'Open the app and tap <strong>"Sign Up"</strong>',
+              'Enter your email, create a password',
+              'Fill in your personal info (name, SSN, address)',
+              'Answer the investing experience questions (be honest, it\'s just for compliance)',
+              'Choose <strong>"Individual account"</strong> for now (you can add IRA later)',
+              'Verify your identity — usually instant with a photo ID',
+            ],
+          },
+          {
+            id: 'fund', title: `Deposit $${monthly}`, time: '~3 min',
+            desc: 'Link your bank and make your first deposit.',
+            steps: [
+              'Tap the <strong>account icon</strong> in the bottom right',
+              'Tap <strong>"Transfers"</strong>',
+              'Tap <strong>"Transfer to Robinhood"</strong>',
+              'Link your bank account (use your bank login or routing/account numbers)',
+              `Enter <strong>$${monthly}</strong> as your deposit amount`,
+              'Confirm — Robinhood usually gives you <strong>instant access</strong> to your money while the transfer processes',
+            ],
+          },
+          {
+            id: 'invest', title: 'Buy VTI (Total Stock Market ETF)', time: '~3 min',
+            desc: 'Invest in a fund that owns every US public company.',
+            steps: [
+              'Tap the <strong>search icon 🔍</strong> at the top',
+              'Type <strong>"VTI"</strong> and select <strong>"Vanguard Total Stock Market ETF"</strong>',
+              'Tap <strong>"Buy"</strong>',
+              'Switch to <strong>"Dollars"</strong> (not shares) so you can invest any amount',
+              `Enter <strong>$${monthly}</strong>`,
+              'Slide to confirm your purchase',
+              '✅ You now own a piece of the entire US stock market!',
+            ],
+          },
+          {
+            id: 'automate', title: 'Enable recurring investments', time: '~2 min',
+            desc: 'Set VTI to auto-buy every month.',
+            steps: [
+              'Go to your <strong>VTI holding</strong> in your portfolio',
+              'Tap the <strong>"..."</strong> menu or look for <strong>"Recurring"</strong>',
+              'Tap <strong>"Set up recurring investment"</strong>',
+              `Enter <strong>$${monthly}</strong> and choose <strong>"Monthly"</strong>`,
+              'Pick a date (1st or 15th of the month)',
+              'Confirm — Robinhood will auto-buy VTI for you every month!',
+            ],
+          },
+        ],
+        vanguard: [
+          {
+            id: 'open', title: 'Open a Vanguard Roth IRA', time: '~15 min',
+            desc: 'Create your account at the gold standard of index investing.',
+            steps: [
+              'Go to <strong>vanguard.com</strong> and click <strong>"Open an Account"</strong>',
+              'Select <strong>"Roth IRA"</strong> as your account type',
+              'Enter your personal information (name, SSN, DOB, address)',
+              'Set up your login credentials',
+              'Choose your <strong>funding method</strong> (bank transfer recommended)',
+              'Link your bank account using your routing and account numbers',
+              'Submit the application — approval is usually same-day',
+            ],
+          },
+          {
+            id: 'fund', title: `Deposit $${monthly}`, time: '~5 min',
+            desc: 'Transfer your first contribution into your Roth IRA.',
+            steps: [
+              'Log into <strong>vanguard.com</strong>',
+              'Go to your <strong>Roth IRA</strong> and click <strong>"Buy & Sell" → "Buy Vanguard funds"</strong>',
+              'Or go to <strong>"Transact" → "Bank transfer"</strong>',
+              `Enter <strong>$${monthly}</strong> from your linked bank account`,
+              'Confirm the transfer — it takes 1-3 business days to settle',
+            ],
+          },
+          {
+            id: 'invest', title: 'Invest in VTSAX', time: '~5 min',
+            desc: 'Buy the Vanguard Total Stock Market Index Fund.',
+            steps: [
+              'Once your money settles, go to <strong>"Buy & Sell"</strong>',
+              'Click <strong>"Buy Vanguard funds"</strong>',
+              'Search for <strong>"VTSAX"</strong> (Vanguard Total Stock Market Index Fund Admiral Shares)',
+              'Note: VTSAX has a $3,000 minimum. If you have less, buy <strong>VTI</strong> (the ETF version, no minimum) instead',
+              'Enter the amount you want to invest',
+              'Review and <strong>"Submit buy order"</strong>',
+              'You now own a piece of 4,000+ US companies!',
+            ],
+          },
+          {
+            id: 'automate', title: 'Set up automatic investing', time: '~5 min',
+            desc: 'Automate your monthly contributions.',
+            steps: [
+              'In your Vanguard account, go to <strong>"Account maintenance" → "Automatic investment"</strong>',
+              'Select your <strong>Roth IRA</strong>',
+              'Choose the fund: <strong>VTSAX</strong> (or VTI)',
+              `Set the amount to <strong>$${monthly}/month</strong>`,
+              'Pick a transfer date and frequency',
+              'Link your bank account for automatic withdrawals',
+              'Save — your wealth-building is now on autopilot!',
+            ],
+          },
+        ],
+      },
+    };
+
+    // For intermediate/advanced — add extra missions
+    if (level === 'intermediate') {
+      const baseMissions = missionSets.beginner[brokerage] || missionSets.beginner.fidelity;
+      // Add a diversification mission
+      const rec = this.getRecommendations();
+      const diversifyMission = {
+        id: 'diversify', title: `Add ${rec.secondary.ticker} for growth`, time: '~5 min',
+        desc: `Diversify beyond the core index with a growth-oriented fund.`,
+        steps: [
+          `Log into your ${brokerage === 'fidelity' ? 'Fidelity' : brokerage === 'chase' ? 'Chase' : brokerage === 'robinhood' ? 'Robinhood' : 'Vanguard'} account`,
+          `Go to <strong>"Trade"</strong> or <strong>"Buy"</strong>`,
+          `Search for <strong>"${rec.secondary.ticker}"</strong>`,
+          `This is a <strong>${rec.secondary.type}</strong> — ${rec.secondary.why}`,
+          `Invest about <strong>20-25%</strong> of your contribution into this fund`,
+          `Confirm the purchase`,
+          `Your portfolio now has both broad market AND growth exposure!`,
+        ],
+      };
+      return [...baseMissions, diversifyMission];
+    }
+
+    if (level === 'advanced') {
+      const baseMissions = missionSets.beginner[brokerage] || missionSets.beginner.fidelity;
+      const rec = this.getRecommendations();
+      const researchMission = {
+        id: 'research', title: 'Research & buy your first individual stock', time: '~15 min',
+        desc: 'Pick a company you believe in and make your first stock purchase.',
+        steps: [
+          `Open your ${brokerage === 'fidelity' ? 'Fidelity' : brokerage === 'chase' ? 'Chase' : brokerage === 'robinhood' ? 'Robinhood' : 'Vanguard'} account`,
+          'Choose a company from the stock ideas in your strategy card above',
+          'Before buying, check: <strong>Do you understand what this company does?</strong>',
+          'Look at the stock page — check the <strong>P/E ratio</strong> (under 30 is reasonable) and <strong>revenue growth</strong>',
+          `Go to <strong>"Trade" → "Buy"</strong> and search for the ticker (e.g., AAPL)`,
+          `Invest <strong>no more than 5% of your total portfolio</strong> in any single stock`,
+          `For $${monthly}/mo, that means start with <strong>$${Math.max(5, Math.round(monthly * 0.05))}-$${Math.round(monthly * 0.15)}</strong> per stock`,
+          'Confirm the purchase — you\'re now a shareholder!',
+          `⚠️ Remember: keep at least 60% in index funds. Individual stocks are the "fun money" portion.`,
+        ],
+      };
+      const rebalanceMission = {
+        id: 'rebalance', title: 'Check & rebalance your portfolio', time: '~10 min',
+        desc: 'Make sure your allocation matches your target percentages.',
+        steps: [
+          'Open your portfolio and note the <strong>current percentage</strong> of each holding',
+          `Your target: <strong>${rec.allocation}</strong>`,
+          'If any position is more than 5% off target, it\'s time to rebalance',
+          'To rebalance: <strong>direct new contributions</strong> toward the underweight positions (cheaper than selling)',
+          'Or sell a small amount of overweight positions and buy underweight ones',
+          'Set a calendar reminder to check this <strong>every 3 months</strong>',
+          'Don\'t rebalance more often than quarterly — too much trading hurts returns',
+        ],
+      };
+      return [...baseMissions, researchMission, rebalanceMission];
+    }
+
+    return missionSets.beginner[brokerage] || missionSets.beginner.fidelity;
+  },
+
+  renderMissions() {
+    const missions = this.getMissions();
+    const list = document.getElementById('missions-list');
+    list.innerHTML = '';
+
+    missions.forEach((mission, i) => {
+      const isCompleted = this.state.missionsCompleted.includes(mission.id);
+      const prevCompleted = i === 0 || this.state.missionsCompleted.includes(missions[i - 1].id);
+      const isLocked = !prevCompleted && !isCompleted;
+      const isExpanded = this.state._expandedMission === mission.id;
+
+      const div = document.createElement('div');
+      div.className = `mission-item ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''} ${isExpanded ? 'expanded' : ''}`;
+
+      div.innerHTML = `
+        <div class="mission-header" data-mission-id="${mission.id}">
+          <div class="mission-check">${isCompleted ? '✓' : isLocked ? '🔒' : (i + 1)}</div>
+          <div class="mission-info">
+            <span class="mission-title">${mission.title}</span>
+            <span class="mission-desc">${mission.desc}</span>
+            <span class="mission-time">${mission.time}</span>
+          </div>
+          ${!isLocked ? `<div class="mission-expand">${isExpanded ? '▲' : '▼'}</div>` : ''}
+        </div>
+        ${isExpanded && !isLocked ? `
+          <div class="mission-steps">
+            <ol class="steps-list">
+              ${mission.steps.map((step, si) => `
+                <li class="step-item">${step}</li>
+              `).join('')}
+            </ol>
+            ${!isCompleted ? `
+              <button class="btn-complete-mission" data-mission-id="${mission.id}">
+                ✓ I've done this — mark complete
+              </button>
+            ` : `
+              <div class="mission-done-badge">✓ Completed</div>
+            `}
+          </div>
+        ` : ''}
+      `;
+
+      // Expand/collapse on header click
+      const header = div.querySelector('.mission-header');
+      if (!isLocked) {
+        header.addEventListener('click', () => {
+          if (this.state._expandedMission === mission.id) {
+            this.state._expandedMission = null;
+          } else {
+            this.state._expandedMission = mission.id;
+          }
+          this.renderMissions();
+        });
+      }
+
+      // Complete button
+      const completeBtn = div.querySelector('.btn-complete-mission');
+      if (completeBtn) {
+        completeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.completeMission(mission.id);
+        });
+      }
+
+      list.appendChild(div);
+    });
+  },
+
+  completeMission(id) {
+    if (!this.state.missionsCompleted.includes(id)) {
+      this.state.missionsCompleted.push(id);
+      this.state._expandedMission = null;
+      this.save();
+      this.renderMissions();
+      this.renderLessons();
+      this.renderProgress();
+      this.showToast('Mission completed! 🎉');
+    }
+  },
+
+  // === LEARN TAB ===
+  getLessons() {
+    const brokerage = this.state.onboarding.brokerage || 'fidelity';
+    const brokerageNames = { fidelity: 'Fidelity', chase: 'Chase', robinhood: 'Robinhood', vanguard: 'Vanguard' };
+    const name = brokerageNames[brokerage] || 'Fidelity';
+
+    return [
+      {
+        id: 'roth-ira',
+        title: 'What is a Roth IRA?',
+        desc: 'Why this is the #1 account for college students',
+        content: `A Roth IRA is a special retirement account where you invest money you've already paid taxes on. The magic? All the growth is completely tax-free forever. If you put in $6,000 and it grows to $100,000 over decades, you pay zero taxes when you take it out. For college students, this is incredibly powerful because you're likely in the lowest tax bracket you'll ever be in. Money you invest now at a low tax rate grows tax-free for 40+ years. The yearly limit is $7,000 (2024), and you can invest in anything inside it — stocks, index funds, ETFs. Think of it as a tax-free wrapper around your investments. On ${name}, opening one takes about 10 minutes.`,
+        quiz: [
+          {
+            question: 'What makes a Roth IRA different from a regular investment account?',
+            options: ['Lower fees', 'Tax-free growth', 'Higher returns', 'No minimum balance'],
+            correct: 1,
+            explanation: 'A Roth IRA\'s main advantage is tax-free growth. You pay taxes on money going in, but all growth and withdrawals in retirement are completely tax-free.'
+          },
+          {
+            question: 'Why is a Roth IRA especially good for college students?',
+            options: ['Free money from the government', 'You\'re in a low tax bracket now', 'No age requirement', 'You can withdraw anytime'],
+            correct: 1,
+            explanation: 'As a student, you\'re likely earning less and in a lower tax bracket. Paying taxes now at a low rate means decades of tax-free growth ahead.'
+          },
+          {
+            question: 'What\'s the annual contribution limit for a Roth IRA?',
+            options: ['$1,000', '$5,000', '$7,000', 'Unlimited'],
+            correct: 2,
+            explanation: 'The 2024 Roth IRA limit is $7,000 for people under 50. You don\'t have to max it out — even $50/month makes a huge difference over time.'
+          }
+        ],
+        unlockRequirement: null,
+      },
+      {
+        id: 'index-funds',
+        title: 'Index Funds & Why Fees Matter',
+        desc: 'The simple investment that beats most experts',
+        content: `An index fund is a basket of stocks that automatically mirrors an entire market. Instead of picking individual companies (which even professionals fail at), you own a tiny piece of thousands of companies at once. For example, FZROX on ${name} tracks the entire US stock market — over 2,500 companies. The key insight: index funds have almost zero fees (FZROX literally charges 0%), while actively managed funds charge 0.5-1% annually. That sounds small, but over 30 years, a 1% fee eats up roughly 25% of your total returns. On $100/month invested for 30 years, that's over $30,000 lost to fees. The data consistently shows that index funds outperform 80-90% of professional stock pickers over long periods. Simple, cheap, and effective.`,
+        quiz: [
+          {
+            question: 'What does an index fund do?',
+            options: ['Picks the best stocks for you', 'Mirrors an entire market automatically', 'Guarantees returns', 'Only invests in tech companies'],
+            correct: 1,
+            explanation: 'An index fund automatically tracks an entire market or sector. Instead of someone picking stocks, it simply holds everything in the index.'
+          },
+          {
+            question: 'Why are low fees so important?',
+            options: ['High fees mean better returns', 'Even 1% compounds into massive losses over decades', 'Fees don\'t actually matter', 'Low fees mean lower risk'],
+            correct: 1,
+            explanation: 'A 1% annual fee might seem tiny, but over 30 years it can eat ~25% of your total returns. That\'s potentially tens of thousands of dollars gone.'
+          },
+          {
+            question: 'How do index funds compare to professional stock pickers?',
+            options: ['Professional pickers always win', 'Index funds beat 80-90% of pros long-term', 'They perform about the same', 'Index funds are too risky'],
+            correct: 1,
+            explanation: 'Study after study shows that over 10+ year periods, broad index funds outperform the vast majority of professionally managed funds — and they do it with lower fees.'
+          }
+        ],
+        unlockRequirement: 'mission-1',
+      },
+      {
+        id: 'start-small',
+        title: 'Why $25 Today Beats $500 Later',
+        desc: 'The math that makes starting now so powerful',
+        content: `Here's the most counterintuitive thing about investing: time matters more than amount. If you invest $25/month starting at age 20, you'll have about $75,000 by age 60 (at 7% average returns). If you wait until 30 and invest $50/month — double the amount — you'll only have about $61,000. The person who invested HALF as much ended up with MORE money, simply because they started 10 years earlier. This is compound interest: your returns earn their own returns, and the longer that chain runs, the more powerful it gets. The first $1,000 is the hardest. After that, your money starts doing work for you. Every month you wait costs you more than you think. Even if it's just $5 to start, getting your money into the market today is the most important financial decision you can make right now.`,
+        quiz: [
+          {
+            question: 'If you invest $25/month starting at 20 vs $50/month starting at 30, who has more at 60?',
+            options: ['The person investing $50/month', 'They have about the same', 'The person who started at 20', 'Impossible to tell'],
+            correct: 2,
+            explanation: 'Starting at 20 with $25/month yields ~$75,000, while starting at 30 with $50/month yields only ~$61,000. Time in the market beats amount invested.'
+          },
+          {
+            question: 'What is compound interest?',
+            options: ['Interest the bank charges you', 'Your returns earning their own returns', 'A special type of savings account', 'Government-guaranteed returns'],
+            correct: 1,
+            explanation: 'Compound interest means your investment gains generate their own gains. Over decades, this creates exponential growth — your money literally makes money that makes money.'
+          },
+          {
+            question: 'What\'s the most important factor in long-term investing?',
+            options: ['Picking the right stocks', 'Starting as early as possible', 'Waiting until you have more money', 'Timing the market'],
+            correct: 1,
+            explanation: 'Time in the market is the single most powerful factor. Starting with even a tiny amount today beats waiting until you can invest more, because compound growth needs time to work.'
+          }
+        ],
+        unlockRequirement: 'mission-2',
+      },
+    ];
+  },
+
+  renderLessons() {
+    const lessons = this.getLessons();
+    const list = document.getElementById('lessons-list');
+    list.innerHTML = '';
+
+    const lessonView = document.getElementById('lesson-view');
+    lessonView.classList.add('hidden');
+    list.classList.remove('hidden');
+
+    lessons.forEach((lesson, i) => {
+      const isCompleted = this.state.lessonsCompleted.includes(lesson.id);
+      const isLocked = this.isLessonLocked(lesson, i);
+
+      const div = document.createElement('div');
+      div.className = `lesson-card ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''}`;
+      div.innerHTML = `
+        <div class="lesson-number">${isCompleted ? '✓' : i + 1}</div>
+        <div class="lesson-info">
+          <span class="lesson-title">${lesson.title}</span>
+          <span class="lesson-desc">${lesson.desc}</span>
+          <span class="lesson-badge">${isCompleted ? 'Completed' : isLocked ? 'Complete missions to unlock' : '~90 seconds'}</span>
+        </div>
+      `;
+
+      if (!isLocked) {
+        div.addEventListener('click', () => this.openLesson(lesson));
+      }
+
+      list.appendChild(div);
+    });
+  },
+
+  isLessonLocked(lesson, index) {
+    if (index === 0) return false;
+    // Lesson 2 unlocks after first mission
+    if (index === 1) return this.state.missionsCompleted.length < 1;
+    // Lesson 3 unlocks after second mission
+    if (index === 2) return this.state.missionsCompleted.length < 2;
+    return false;
+  },
+
+  openLesson(lesson) {
+    document.getElementById('lessons-list').classList.add('hidden');
+    const view = document.getElementById('lesson-view');
+    view.classList.remove('hidden');
+
+    document.getElementById('lesson-content').innerHTML = `
+      <div class="lesson-content-card">
+        <h3>${lesson.title}</h3>
+        <p>${lesson.content}</p>
+      </div>
+    `;
+
+    this.currentLesson = lesson;
+    this.currentQuizIndex = 0;
+    this.state.quizProgress[lesson.id] = this.state.quizProgress[lesson.id] || { answeredCorrectly: 0, total: lesson.quiz.length };
+    this.renderQuizQuestion();
+  },
+
+  renderQuizQuestion() {
+    const lesson = this.currentLesson;
+    const qi = this.currentQuizIndex;
+    const section = document.getElementById('quiz-section');
+
+    if (qi >= lesson.quiz.length) {
+      // All questions done
+      if (!this.state.lessonsCompleted.includes(lesson.id)) {
+        this.state.lessonsCompleted.push(lesson.id);
+        this.save();
+      }
+      section.innerHTML = `
+        <div class="lesson-content-card" style="text-align:center;">
+          <h3>Lesson Complete! 🎓</h3>
+          <p>You've finished "${lesson.title}". Keep going!</p>
+          <button class="btn-primary" style="margin-top:1rem;" onclick="app.closeLessonView()">Back to Lessons</button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = lesson.quiz[qi];
+    section.innerHTML = `
+      <div class="quiz-question">
+        <p class="quiz-question-text">Question ${qi + 1} of ${lesson.quiz.length}: ${q.question}</p>
+        <div id="quiz-options">
+          ${q.options.map((opt, i) => `
+            <button class="quiz-option" data-index="${i}" onclick="app.answerQuiz(${i})">${opt}</button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback-area"></div>
+      </div>
+    `;
+  },
+
+  answerQuiz(selectedIndex) {
+    const lesson = this.currentLesson;
+    const q = lesson.quiz[this.currentQuizIndex];
+    const options = document.querySelectorAll('.quiz-option');
+    const feedbackArea = document.getElementById('quiz-feedback-area');
+
+    options.forEach((opt, i) => {
+      opt.classList.add('disabled');
+      if (i === q.correct) opt.classList.add('correct');
+      else if (i === selectedIndex && i !== q.correct) opt.classList.add('incorrect');
+    });
+
+    const isCorrect = selectedIndex === q.correct;
+    feedbackArea.innerHTML = `
+      <div class="quiz-feedback">
+        <strong>${isCorrect ? '✓ Correct!' : '✗ Not quite.'}</strong>
+        <p style="margin-top:0.25rem;">${q.explanation}</p>
+      </div>
+      <button class="btn-primary btn-full quiz-next-btn" onclick="app.nextQuizQuestion()">
+        ${this.currentQuizIndex < lesson.quiz.length - 1 ? 'Next Question' : 'Finish Lesson'}
+      </button>
+    `;
+  },
+
+  nextQuizQuestion() {
+    this.currentQuizIndex++;
+    this.renderQuizQuestion();
+  },
+
+  closeLessonView() {
+    document.getElementById('lesson-view').classList.add('hidden');
+    this.renderLessons();
+  },
+
+  // === PROGRESS TAB ===
+  renderProgress() {
+    const totalInvested = this.getTotalInvested();
+    const projected = this.getProjectedValue();
+    const months = this.getMonthsInvesting();
+    const missionsCount = this.state.missionsCompleted.length;
+
+    document.getElementById('progress-total-invested').textContent = '$' + totalInvested.toLocaleString();
+    document.getElementById('progress-months').textContent = months;
+    document.getElementById('progress-projection').textContent = '$' + projected.toLocaleString();
+    document.getElementById('stat-months').textContent = months;
+    document.getElementById('stat-missions').textContent = missionsCount;
+
+    this.renderMilestones();
+    this.renderInvestmentLog();
+  },
+
+  getMonthsInvesting() {
+    if (!this.state.startDate) return 0;
+    const start = new Date(this.state.startDate);
+    const now = new Date();
+    return Math.max(0, (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth()));
+  },
+
+  renderMilestones() {
+    const total = this.getTotalInvested();
+    const section = document.getElementById('milestones-section');
+
+    const milestones = [
+      { threshold: 25, icon: '🌱', text: `You invested your first $25. Every big portfolio started just like this.` },
+      { threshold: 100, icon: '💪', text: `You crossed $100 invested. At 7%, that becomes $197 in 10 years without adding a cent.` },
+      { threshold: 250, icon: '🔥', text: `$250 invested! You're building a real habit. At 7%, that's $492 in 10 years.` },
+      { threshold: 500, icon: '🚀', text: `You crossed $500. At 7%, that grows to $985 by 2035 without adding anything more.` },
+      { threshold: 1000, icon: '⭐', text: `$1,000 invested! This is the milestone most people never reach. At 7%, that's $1,967 in 10 years.` },
+      { threshold: 2500, icon: '🏆', text: `$2,500! You're officially ahead of most people your age. Your future self is grateful.` },
+      { threshold: 5000, icon: '💎', text: `$5,000 invested. At 7%, that's nearly $10,000 in 10 years. You're building real wealth.` },
+    ];
+
+    const earned = milestones.filter(m => total >= m.threshold);
+
+    if (earned.length === 0) {
+      section.innerHTML = '';
+      return;
+    }
+
+    section.innerHTML = `<h3 class="section-title" style="margin-top:0.5rem;">Milestones</h3>` +
+      earned.reverse().map(m => `
+        <div class="milestone-card">
+          <div class="milestone-icon">${m.icon}</div>
+          <div class="milestone-text">${m.text}</div>
+        </div>
+      `).join('');
+  },
+
+  renderInvestmentLog() {
+    const log = document.getElementById('investment-log');
+    const empty = document.getElementById('empty-log');
+    const investments = [...this.state.investments].reverse();
+
+    if (investments.length === 0) {
+      log.innerHTML = '';
+      empty.classList.remove('hidden');
+      return;
+    }
+
+    empty.classList.add('hidden');
+    const typeLabels = { monthly: 'Monthly contribution', onetime: 'One-time investment', dividend: 'Dividend reinvestment', existing: 'Starting balance', screenshot: 'Screenshot upload' };
+
+    log.innerHTML = investments.map(inv => {
+      const date = new Date(inv.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return `
+        <div class="log-entry">
+          <div class="log-entry-info">
+            <span class="log-entry-type">${typeLabels[inv.type] || inv.type}</span>
+            <span class="log-entry-date">${date}</span>
+          </div>
+          <span class="log-entry-amount">+$${inv.amount.toLocaleString()}</span>
+        </div>
+      `;
+    }).join('');
+  },
+
+  // === LOG INVESTMENT MODAL ===
+  openLogModal() {
+    document.getElementById('log-modal').classList.remove('hidden');
+    document.getElementById('log-amount').value = '';
+    document.getElementById('screenshot-result').classList.add('hidden');
+  },
+
+  closeLogModal() {
+    document.getElementById('log-modal').classList.add('hidden');
+  },
+
+  switchLogType(type) {
+    document.querySelectorAll('.log-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('log-manual').classList.toggle('hidden', type !== 'manual');
+    document.getElementById('log-screenshot').classList.toggle('hidden', type !== 'screenshot');
+  },
+
+  handleScreenshot(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Simulate AI vision reading — in production this would use actual AI
+    const simulatedAmount = Math.round(Math.random() * 200 + 25);
+
+    setTimeout(() => {
+      document.getElementById('screenshot-result').classList.remove('hidden');
+      document.getElementById('detected-amount').textContent = '$' + simulatedAmount;
+      this._screenshotAmount = simulatedAmount;
+    }, 1000);
+  },
+
+  submitLog() {
+    const isScreenshot = !document.getElementById('log-screenshot').classList.contains('hidden');
+    let amount, type;
+
+    if (isScreenshot) {
+      amount = this._screenshotAmount;
+      type = 'screenshot';
+      if (!amount) {
+        this.showToast('Please upload a screenshot first');
+        return;
+      }
+    } else {
+      amount = parseInt(document.getElementById('log-amount').value);
+      type = document.getElementById('log-type').value;
+      if (!amount || amount <= 0) {
+        this.showToast('Please enter a valid amount');
+        return;
+      }
+    }
+
+    this.state.investments.push({
+      amount,
+      type,
+      date: new Date().toISOString(),
+    });
+
+    this.save();
+    this.closeLogModal();
+    this.renderHome();
+    this.renderProgress();
+    this.showToast(`$${amount} logged! 🎉`);
+  },
+
+  // === UTILITIES ===
+  showToast(message) {
+    const existing = document.querySelector('.toast');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  },
+
+  // === INIT ===
+  init() {
+    // If ?reset is in the URL, clear all saved data and restart fresh
+    if (window.location.search.includes('reset')) {
+      localStorage.clear();
+      sessionStorage.clear();
+      // Remove the query param so refreshing doesn't keep resetting
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+    this.initChips();
+    this.load();
+  },
+};
+
+// Start
+document.addEventListener('DOMContentLoaded', () => app.init());
+
+</script>
+</body>
+</html>
